@@ -17,7 +17,7 @@ public class Background{
 	double scaleHeight = 4.0; 		//change to scale image
 
 	public Background() {
-		forward = getImage("/imgs/"+"checkerboard.png"); //load the image for Tree
+		forward = getImage("/imgs/" + "background_test.png"); //load the image for Tree
 
 
 		//alter these
@@ -40,6 +40,19 @@ public class Background{
 		this.y = y;
 		init(x,y);
 	}
+	
+	public void setVx(int x) {
+		vx = x;
+	}
+	public void setVy(int y) {
+		vy = y;
+	}
+	public int getX() {
+		return x;
+	}
+	public int getY() {
+		return y;
+	}
 
 	public void paint(Graphics g) {
 		//these are the 2 lines of code needed draw an image on the screen
@@ -50,6 +63,7 @@ public class Background{
 				init(x,y);
 				
 		g2.drawImage(forward, tx, null);
+		
 		switch(dir) {
 		case 0:
 			g2.drawImage(forward, tx, null);
@@ -77,8 +91,8 @@ public class Background{
 	private Image getImage(String path) {
 		Image tempImage = null;
 		try {
-			//URL imageURL = Turtle.class.getResource(path);
-			//tempImage = Toolkit.getDefaultToolkit().getImage(imageURL);
+			URL imageURL = Sprite.class.getResource(path);
+			tempImage = Toolkit.getDefaultToolkit().getImage(imageURL);
 		} catch (Exception e) {
 			e.printStackTrace();
 		}

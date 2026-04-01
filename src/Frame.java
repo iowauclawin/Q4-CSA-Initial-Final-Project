@@ -33,11 +33,12 @@ public class Frame extends JPanel implements ActionListener, MouseListener, KeyL
 	//SimpleAudioPlayer backgroundMusic = new SimpleAudioPlayer("scifi.wav", false);
 	//	Music soundBang = new Music("bang.wav", false);
 	//	Music soundHaha = new Music("haha.wav", false);
-	Background bg = new Background();
+	Background bg = new Background(0,0);
+	Player player = new Player(950,540);
 	
 	//frame width/height
-	int width = 1280;
-	int height = 720;	
+	int width = 2560;
+	int height = 1440;	
 	
 	
 	//1 object example
@@ -50,7 +51,7 @@ public class Frame extends JPanel implements ActionListener, MouseListener, KeyL
 	public void paint(Graphics g) {
 		super.paintComponent(g);
 		bg.paint(g);
-		
+		player.paint(g);
 		
 		//enhanced for loop for reading is nice
 //		for(Bat obj : batRow) { //for each Bat object in batRow
@@ -58,8 +59,6 @@ public class Frame extends JPanel implements ActionListener, MouseListener, KeyL
 //			obj.paint(g);
 //			
 //		}
-		
-		
 		
 		
 	}
@@ -152,7 +151,20 @@ public class Frame extends JPanel implements ActionListener, MouseListener, KeyL
 	@Override
 	public void keyPressed(KeyEvent arg0) {
 		// TODO Auto-generated method stub
-		System.out.println(arg0.getKeyCode());
+		if(arg0.getKeyCode() == 87) {
+			bg.setVy(2);
+		}
+
+		if(arg0.getKeyCode() == 83) {
+			bg.setVy(-2);
+		}
+		
+		if(arg0.getKeyCode() == 68) {
+			bg.setVx(-2);
+		}
+		if(arg0.getKeyCode() == 65) {
+			bg.setVx(2);
+		}
 		
 		
 		
@@ -161,7 +173,20 @@ public class Frame extends JPanel implements ActionListener, MouseListener, KeyL
 	@Override
 	public void keyReleased(KeyEvent arg0) {
 		// TODO Auto-generated method stub
+		if(arg0.getKeyCode() == 87) {
+			bg.setVy(0);
+		}
+
+		if(arg0.getKeyCode() == 83) {
+			bg.setVy(0);
+		}
 		
+		if(arg0.getKeyCode() == 68) {
+			bg.setVx(0);
+		}
+		if(arg0.getKeyCode() == 65) {
+			bg.setVx(0);
+		}
 	}
 
 	@Override
