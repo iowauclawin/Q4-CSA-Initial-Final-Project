@@ -34,7 +34,7 @@ public class Frame extends JPanel implements ActionListener, MouseListener, KeyL
 	//	Music soundBang = new Music("bang.wav", false);
 	//	Music soundHaha = new Music("haha.wav", false);
 	Background bg = new Background(0,0);
-	Player player = new Player(950,540);
+	Player player = new Player(850,440);
 	
 	//frame width/height
 	int width = 2560;
@@ -165,7 +165,7 @@ public class Frame extends JPanel implements ActionListener, MouseListener, KeyL
 		if(arg0.getKeyCode() == 65) {
 			bg.setVx(2);
 		}
-		
+		System.out.println(arg0.getKeyCode());
 		
 		
 	}
