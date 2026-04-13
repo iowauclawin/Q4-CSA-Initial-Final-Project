@@ -13,12 +13,11 @@ public class Player{
 	int width, height;
 	int x, y;						//position of the object
 	int vx, vy;						//movement variables
-	double scaleWidth = 3.5;		//change to scale image
-	double scaleHeight = 3.5; 		//change to scale image
-
+	double scaleWidth = 2;		//change to scale image
+	double scaleHeight = 2; 		//change to scale image
+	
 	public Player() {
 		forward = getImage("/imgs/" + "character_v2.png"); //load the image for Tree
-
 
 		//alter these
 
@@ -40,6 +39,7 @@ public class Player{
 		this.y = y;
 		init(x,y);
 	}
+	
 	
 	public void setVx(int x) {
 		vx = x;

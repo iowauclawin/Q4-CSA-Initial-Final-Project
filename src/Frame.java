@@ -35,7 +35,7 @@ public class Frame extends JPanel implements ActionListener, MouseListener, KeyL
 	//	Music soundHaha = new Music("haha.wav", false);
 	Background bg = new Background(0,0);
 	Player player = new Player(850,440);
-	
+	Door door = new Door(850+250, 440 + 490);
 	//frame width/height
 	int width = 2560;
 	int height = 1440;	
@@ -52,7 +52,7 @@ public class Frame extends JPanel implements ActionListener, MouseListener, KeyL
 		super.paintComponent(g);
 		bg.paint(g);
 		player.paint(g);
-		
+		door.paint(g);
 		//enhanced for loop for reading is nice
 //		for(Bat obj : batRow) { //for each Bat object in batRow
 //			
@@ -66,7 +66,6 @@ public class Frame extends JPanel implements ActionListener, MouseListener, KeyL
 	
 	public static void main(String[] arg) {
 		Frame f = new Frame();
-		
 	}
 	
 	public Frame() {
@@ -151,21 +150,44 @@ public class Frame extends JPanel implements ActionListener, MouseListener, KeyL
 	@Override
 	public void keyPressed(KeyEvent arg0) {
 		// TODO Auto-generated method stub
-		if(arg0.getKeyCode() == 87) {
-			bg.setVy(2);
+		if(bg.normal) {
+			if(arg0.getKeyCode() == 87) {
+				bg.setVy(2);
+				door.setVy(2);
+			}
+	
+			if(arg0.getKeyCode() == 83) {
+				bg.setVy(-2);
+				door.setVy(-2);
+			}
+			
+			if(arg0.getKeyCode() == 68) {
+				bg.setVx(-2);
+				door.setVx(-2);
+			}
+			if(arg0.getKeyCode() == 65) {
+				bg.setVx(2);
+				door.setVx(2);
+			}
 		}
-
-		if(arg0.getKeyCode() == 83) {
-			bg.setVy(-2);
+		else {
+			if(arg0.getKeyCode() == 87) {
+				player.setVy(2);
+			}
+	
+			if(arg0.getKeyCode() == 83) {
+				player.setVy(-2);
+			}
+			
+			if(arg0.getKeyCode() == 68) {
+				player.setVx(-2);
+			}
+			if(arg0.getKeyCode() == 65) {
+				player.setVx(2);
+			}
 		}
 		
-		if(arg0.getKeyCode() == 68) {
-			bg.setVx(-2);
-		}
-		if(arg0.getKeyCode() == 65) {
-			bg.setVx(2);
-		}
-		System.out.println(arg0.getKeyCode());
+		System.out.println(bg.getX() + " " + bg.getY());
 		
 		
 	}
@@ -173,20 +195,43 @@ public class Frame extends JPanel implements ActionListener, MouseListener, KeyL
 	@Override
 	public void keyReleased(KeyEvent arg0) {
 		// TODO Auto-generated method stub
-		if(arg0.getKeyCode() == 87) {
-			bg.setVy(0);
+		if(bg.normal == true) {
+			if(arg0.getKeyCode() == 87) {
+				bg.setVy(0);
+				door.setVy(0);
+			}
+	
+			if(arg0.getKeyCode() == 83) {
+				bg.setVy(0);
+				door.setVy(0);
+			}
+			
+			if(arg0.getKeyCode() == 68) {
+				bg.setVx(0);
+				door.setVx(0);
+			}
+			if(arg0.getKeyCode() == 65) {
+				bg.setVx(0);
+				door.setVx(0);
+			}
 		}
-
-		if(arg0.getKeyCode() == 83) {
-			bg.setVy(0);
+		else {
+			if(arg0.getKeyCode() == 87) {
+				player.setVy(0);
+			}
+	
+			if(arg0.getKeyCode() == 83) {
+				player.setVy(0);
+			}
+			
+			if(arg0.getKeyCode() == 68) {
+				player.setVx(0);
+			}
+			if(arg0.getKeyCode() == 65) {
+				player.setVx(0);
+			}
 		}
 		
-		if(arg0.getKeyCode() == 68) {
-			bg.setVx(0);
-		}
-		if(arg0.getKeyCode() == 65) {
-			bg.setVx(0);
-		}
 	}
 
 	@Override
