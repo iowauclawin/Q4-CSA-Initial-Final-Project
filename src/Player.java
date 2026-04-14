@@ -1,6 +1,7 @@
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.Image;
+import java.awt.Rectangle;
 import java.awt.Toolkit;
 import java.awt.geom.AffineTransform;
 import java.net.URL;
@@ -15,6 +16,7 @@ public class Player{
 	int vx, vy;						//movement variables
 	double scaleWidth = 2;		//change to scale image
 	double scaleHeight = 2; 		//change to scale image
+	Rectangle hitbox;
 	
 	public Player() {
 		forward = getImage("/imgs/" + "character_v2.png"); //load the image for Tree
@@ -25,7 +27,8 @@ public class Player{
 		y = 0;
 		vx = 0;
 		vy = 0;
-		
+		width = 56;
+		height= 120;
 		tx = AffineTransform.getTranslateInstance(0, 0);
 		
 		init(x, y); 				//initialize the location of the images
@@ -37,6 +40,7 @@ public class Player{
 		this();
 		this.x = x;
 		this.y = y;
+		hitbox = new Rectangle(x+30,y, width, height);
 		init(x,y);
 	}
 	
@@ -60,6 +64,7 @@ public class Player{
 		
 		x+=vx;
 		y+=vy;	
+		hitbox.setFrame(x+35,y, width, height);
 				init(x,y);
 				
 		g2.drawImage(forward, tx, null);

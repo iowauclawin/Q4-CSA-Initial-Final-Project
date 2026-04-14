@@ -25,7 +25,7 @@ public class Frame extends JPanel implements ActionListener, MouseListener, KeyL
 	//Timer related variables
 	int waveTimer = 5; //each wave of enemies is 20s
 	long ellapseTime = 0;
-	Font timeFont = new Font("Courier", Font.BOLD, 70);
+	Font timeFont = new Font("Courier", Font.BOLD, 20);
 	int level = 0;
 	
 	
@@ -50,9 +50,21 @@ public class Frame extends JPanel implements ActionListener, MouseListener, KeyL
 	/* paint the objects */
 	public void paint(Graphics g) {
 		super.paintComponent(g);
+		g.setFont(timeFont);
 		bg.paint(g);
-		player.paint(g);
+		
 		door.paint(g);
+		player.paint(g);
+		
+		g.setColor(Color.BLUE);
+		g.drawRect((int)door.hitbox.getX(),(int) door.hitbox.getY(), (int)door.hitbox.getWidth(), (int)door.hitbox.getHeight());
+		g.setColor(Color.RED);
+		g.drawRect((int)player.hitbox.getX(), (int)player.hitbox.getY(), (int)player.hitbox.getWidth(), (int)player.hitbox.getHeight());
+		if(player.hitbox.intersects(door.hitbox)) {
+			g.drawString("Press E to Enter", (int)door.hitbox.getX(), (int)(door.hitbox.getY()-20));
+		}
+		
+		
 		//enhanced for loop for reading is nice
 //		for(Bat obj : batRow) { //for each Bat object in batRow
 //			

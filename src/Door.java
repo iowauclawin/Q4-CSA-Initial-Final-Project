@@ -1,6 +1,7 @@
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.Image;
+import java.awt.Rectangle;
 import java.awt.Toolkit;
 import java.awt.geom.AffineTransform;
 import java.net.URL;
@@ -16,7 +17,8 @@ public class Door{
 	double scaleWidth = 2.0;		//change to scale image
 	double scaleHeight = 2.0; 		//change to scale image
 	boolean keyPut = false;
-
+	Rectangle hitbox;
+	
 	public Door() {
 		forward = getImage("/imgs/" + "test.gif"); //load the image for Tree
 
@@ -38,6 +40,9 @@ public class Door{
 		this();
 		this.x = x;
 		this.y = y;
+		width = 64;
+		height = 64;
+		hitbox = new Rectangle(x, y-50, width, height);
 		init(x,y);
 	}
 	
@@ -61,6 +66,8 @@ public class Door{
 		
 		x+=vx;
 		y+=vy;	
+		hitbox.setFrame(x,y,width,height);
+		
 				init(x,y);
 				
 		g2.drawImage(forward, tx, null);
