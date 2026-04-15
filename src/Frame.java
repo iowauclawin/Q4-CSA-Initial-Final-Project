@@ -184,23 +184,23 @@ public class Frame extends JPanel implements ActionListener, MouseListener, KeyL
 		}
 		else {
 			if(arg0.getKeyCode() == 87) {
-				player.setVy(2);
+				player.setVy(-2);
 			}
 	
 			if(arg0.getKeyCode() == 83) {
-				player.setVy(-2);
+				player.setVy(2);
 			}
 			
 			if(arg0.getKeyCode() == 68) {
-				player.setVx(-2);
+				player.setVx(2);
 			}
 			if(arg0.getKeyCode() == 65) {
-				player.setVx(2);
+				player.setVx(-2);
 			}
 		}
 		
-		System.out.println(bg.getX() + " " + bg.getY());
-		
+//		System.out.println(bg.getX() + " " + bg.getY());
+//		System.out.println(arg0.getKeyCode());
 		
 	}
 
@@ -242,6 +242,14 @@ public class Frame extends JPanel implements ActionListener, MouseListener, KeyL
 			if(arg0.getKeyCode() == 65) {
 				player.setVx(0);
 			}
+		}
+		if(arg0.getKeyCode() == 69 && player.hitbox.intersects(door.hitbox)) {
+			player.x = 0;
+			player.y = 0;
+			bg.x = 200;
+			bg.y = 200;
+			door.changeAppear();
+			bg.setBackground("New Piskel.png");
 		}
 		
 	}

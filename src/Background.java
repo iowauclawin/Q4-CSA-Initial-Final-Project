@@ -13,10 +13,12 @@ public class Background{
 	int width, height;
 	int x, y;						//position of the object
 	int vx, vy;						//movement variables
-	double scaleWidth = 2.0;		//change to scale image
-	double scaleHeight = 2.0; 		//change to scale image
+	double scaleWidth = 2;		//change to scale image
+	double scaleHeight = 2; 		//change to scale image
 	boolean normal;
-
+	String currentLocation;
+	String returnLocation = "background_test";
+	
 	public Background() {
 		forward = getImage("/imgs/" + "background_test.png"); //load the image for Tree
 		normal = true;
@@ -29,7 +31,7 @@ public class Background{
 		vy = 0;
 		
 		tx = AffineTransform.getTranslateInstance(0, 0);
-		
+		currentLocation = "background_test";
 		init(x, y); 				//initialize the location of the images
 									//use your variables
 		
@@ -56,12 +58,16 @@ public class Background{
 	}
 	
 	public void setBackground(String link) {
-		forward = getImage("/imgs/" + link);
+		forward = getImage("/imgs/");
 		if(link.equals("New Piskel.png")) {
 			normal = false;
 		}
+		currentLocation = link.substring(0,link.length()-4);
 	}
-
+	public void goBack() {
+		if(currentLocation.equals("New Piskel"));
+	}
+	
 	public void paint(Graphics g) {
 		//these are the 2 lines of code needed draw an image on the screen
 		Graphics2D g2 = (Graphics2D) g;

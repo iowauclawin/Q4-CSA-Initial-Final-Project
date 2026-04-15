@@ -18,6 +18,7 @@ public class Door{
 	double scaleHeight = 2.0; 		//change to scale image
 	boolean keyPut = false;
 	Rectangle hitbox;
+	boolean appear = true;
 	
 	public Door() {
 		forward = getImage("/imgs/" + "test.gif"); //load the image for Tree
@@ -59,7 +60,10 @@ public class Door{
 		return y;
 	}
 	
-
+	public void changeAppear() {
+		
+	}
+	
 	public void paint(Graphics g) {
 		//these are the 2 lines of code needed draw an image on the screen
 		Graphics2D g2 = (Graphics2D) g;
@@ -69,7 +73,8 @@ public class Door{
 		hitbox.setFrame(x,y,width,height);
 		
 				init(x,y);
-				
+		
+		if(appear) {		
 		g2.drawImage(forward, tx, null);
 		
 		switch(dir) {
@@ -88,7 +93,7 @@ public class Door{
 			g2.drawImage(right, tx, null);
 			break;
 		}
-
+		}
 	}
 	
 	private void init(double a, double b) {

@@ -17,6 +17,7 @@ public class Player{
 	double scaleWidth = 2;		//change to scale image
 	double scaleHeight = 2; 		//change to scale image
 	Rectangle hitbox;
+	boolean movementNormal = true;
 	
 	public Player() {
 		forward = getImage("/imgs/" + "character_v2.png"); //load the image for Tree
