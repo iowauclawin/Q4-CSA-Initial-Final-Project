@@ -65,7 +65,9 @@ public class Background{
 		currentLocation = link.substring(0,link.length()-4);
 	}
 	public void goBack() {
-		if(currentLocation.equals("New Piskel"));
+		normal = true;
+		forward = getImage("/imgs/" + returnLocation);
+		
 	}
 	
 	public void paint(Graphics g) {

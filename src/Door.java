@@ -61,7 +61,12 @@ public class Door{
 	}
 	
 	public void changeAppear() {
-		
+		if(appear) {
+			appear = false;
+		}
+		else {
+			appear = true;
+		}
 	}
 	
 	public void paint(Graphics g) {
@@ -74,7 +79,7 @@ public class Door{
 		
 				init(x,y);
 		
-		if(appear) {		
+			
 		g2.drawImage(forward, tx, null);
 		
 		switch(dir) {
@@ -93,7 +98,7 @@ public class Door{
 			g2.drawImage(right, tx, null);
 			break;
 		}
-		}
+		
 	}
 	
 	private void init(double a, double b) {
