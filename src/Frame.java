@@ -35,7 +35,7 @@ public class Frame extends JPanel implements ActionListener, MouseListener, KeyL
 	//	Music soundHaha = new Music("haha.wav", false);
 	Background bg = new Background(0,0);
 	Player player = new Player(850,440);
-	Door door = new Door(850+250, 440 + 490);
+	Door door = new Door(850+250, 440 + 490, "hi");
 	//frame width/height
 	int width = 2560;
 	int height = 1440;	

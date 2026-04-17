@@ -19,6 +19,7 @@ public class Door{
 	boolean keyPut = false;
 	Rectangle hitbox;
 	boolean appear = true;
+	String location;
 	
 	public Door() {
 		forward = getImage("/imgs/" + "test.gif"); //load the image for Tree
@@ -37,10 +38,11 @@ public class Door{
 		
 	}
 	
-	public Door(int x, int y) {
+	public Door(int x, int y, String location) {
 		this();
 		this.x = x;
 		this.y = y;
+		this.location = location;
 		width = 64;
 		height = 64;
 		hitbox = new Rectangle(x, y-50, width, height);
