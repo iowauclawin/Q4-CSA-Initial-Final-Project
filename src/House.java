@@ -13,12 +13,12 @@ public class House{
 	int width, height;
 	int x, y;						//position of the object
 	int vx, vy;						//movement variables
-	double scaleWidth = 2.0;		//change to scale image
-	double scaleHeight = 2.0; 		//change to scale image
+	double scaleWidth = 10.0;		//change to scale image
+	double scaleHeight = 10.0; 		//change to scale image
 	boolean normal;
 
 	public House() {
-		forward = getImage("/imgs/" + "background_test.png"); //load the image for Tree
+		forward = getImage("/imgs/" + "Bedroom.png"); //load the image for Tree
 		normal = true;
 
 		//alter these
@@ -57,9 +57,6 @@ public class House{
 	
 	public void setBackground(String link) {
 		forward = getImage("/imgs/" + link);
-		if(link.equals("New Piskel.png")) {
-			normal = false;
-		}
 	}
 
 	public void paint(Graphics g) {

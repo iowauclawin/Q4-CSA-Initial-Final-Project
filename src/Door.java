@@ -18,8 +18,10 @@ public class Door{
 	double scaleHeight = 2.0; 		//change to scale image
 	boolean keyPut = false;
 	Rectangle hitbox;
-	boolean appear = true;
+	boolean locChange = false;
 	String location;
+	int startingX, startingY;
+	int afterX, afterY;
 	
 	public Door() {
 		forward = getImage("/imgs/" + "test.gif"); //load the image for Tree
@@ -38,10 +40,14 @@ public class Door{
 		
 	}
 	
-	public Door(int x, int y, String location) {
+	public Door(int x, int y, String location, int afterX, int afterY) {
 		this();
 		this.x = x;
 		this.y = y;
+		startingX = x;
+		startingY = y;
+		this.afterX = afterX;
+		this.afterY = afterY;
 		this.location = location;
 		width = 64;
 		height = 64;
@@ -62,12 +68,16 @@ public class Door{
 		return y;
 	}
 	
-	public void changeAppear() {
-		if(appear) {
-			appear = false;
+	public void changeLoc() {
+		if(locChange) {
+			locChange = false;
+			x = startingX;
+			y = startingY;
 		}
 		else {
-			appear = true;
+			locChange = true;
+			x = afterX;
+			y = afterY;
 		}
 	}
 	

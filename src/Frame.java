@@ -35,7 +35,7 @@ public class Frame extends JPanel implements ActionListener, MouseListener, KeyL
 	//	Music soundHaha = new Music("haha.wav", false);
 	Background bg = new Background(0,0);
 	Player player = new Player(850,440);
-	Door door = new Door(850+250, 440 + 490, "hi");
+	Door door = new Door(850+250, 440 + 490, "hi", 300, 500);
 	//frame width/height
 	int width = 2560;
 	int height = 1440;	
@@ -244,12 +244,18 @@ public class Frame extends JPanel implements ActionListener, MouseListener, KeyL
 			}
 		}
 		if(arg0.getKeyCode() == 69 && player.hitbox.intersects(door.hitbox)) {
-			player.x = 0;
-			player.y = 0;
-			bg.x = 200;
-			bg.y = 200;
-			door.changeAppear();
-			bg.setBackground("New Piskel.png");
+			if(bg.normal) {
+				player.x = 0;
+				player.y = 0;
+				bg.x = 200;
+				bg.y = 200;
+				door.changeLoc();
+				bg.setBackground("New Piskel.png");
+			}
+			else {
+				bg.goBack();
+				door.changeLoc();
+			}
 		}
 		
 	}
