@@ -69,15 +69,18 @@ public class Door{
 	}
 	
 	public void changeLoc() {
-		if(locChange) {
-			locChange = false;
-			x = startingX;
-			y = startingY;
-		}
-		else {
+		if(locChange == false) {
 			locChange = true;
 			x = afterX;
 			y = afterY;
+		}
+	}
+	
+	public void goBack(int x, int y) {
+		if(locChange) {
+			locChange = false;
+			this.x = x;
+			this.y = y;
 		}
 	}
 	

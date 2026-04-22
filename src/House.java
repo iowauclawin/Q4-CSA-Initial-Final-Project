@@ -13,12 +13,12 @@ public class House{
 	int width, height;
 	int x, y;						//position of the object
 	int vx, vy;						//movement variables
-	double scaleWidth = 10.0;		//change to scale image
-	double scaleHeight = 10.0; 		//change to scale image
+	double scaleWidth = 18.0;		//change to scale image
+	double scaleHeight = 18.0; 		//change to scale image
 	boolean normal;
 
 	public House() {
-		forward = getImage("/imgs/" + "Bedroom.png"); //load the image for Tree
+		forward = getImage("/imgs/"); //load the image for Tree
 		normal = true;
 
 		//alter these
@@ -66,7 +66,8 @@ public class House{
 		x+=vx;
 		y+=vy;	
 				init(x,y);
-				
+		
+		
 		g2.drawImage(forward, tx, null);
 		
 		switch(dir) {

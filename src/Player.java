@@ -65,7 +65,7 @@ public class Player{
 		
 		x+=vx;
 		y+=vy;	
-		hitbox.setFrame(x+35,y, width, height);
+		hitbox.setFrame((x+scaleWidth*0.5*35),y, width *scaleWidth*0.5, height *scaleHeight*0.5);
 				init(x,y);
 				
 		g2.drawImage(forward, tx, null);
