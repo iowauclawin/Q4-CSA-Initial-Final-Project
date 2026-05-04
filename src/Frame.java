@@ -35,7 +35,8 @@ public class Frame extends JPanel implements ActionListener, MouseListener, KeyL
 	//	Music soundHaha = new Music("haha.wav", false);
 	Background bg = new Background(0,0);
 	Player player = new Player(850,440);
-	Door door = new Door(850+250, 440 + 490, "hi");
+	Door door = new Door(850+250, 440 + 490, "hi", 500, 1075);
+	House basicHouse = new House(400,0);
 	//frame width/height
 	int width = 2560;
 	int height = 1440;	
@@ -53,6 +54,8 @@ public class Frame extends JPanel implements ActionListener, MouseListener, KeyL
 		g.setFont(timeFont);
 		bg.paint(g);
 		
+		
+		basicHouse.paint(g);
 		door.paint(g);
 		player.paint(g);
 		
@@ -60,6 +63,7 @@ public class Frame extends JPanel implements ActionListener, MouseListener, KeyL
 		g.drawRect((int)door.hitbox.getX(),(int) door.hitbox.getY(), (int)door.hitbox.getWidth(), (int)door.hitbox.getHeight());
 		g.setColor(Color.RED);
 		g.drawRect((int)player.hitbox.getX(), (int)player.hitbox.getY(), (int)player.hitbox.getWidth(), (int)player.hitbox.getHeight());
+		
 		if(player.hitbox.intersects(door.hitbox)) {
 			g.drawString("Press E to Enter", (int)door.hitbox.getX(), (int)(door.hitbox.getY()-20));
 		}
@@ -199,7 +203,7 @@ public class Frame extends JPanel implements ActionListener, MouseListener, KeyL
 			}
 		}
 		
-//		System.out.println(bg.getX() + " " + bg.getY());
+		System.out.println(bg.getX() + " " + bg.getY());
 //		System.out.println(arg0.getKeyCode());
 		
 	}
@@ -244,12 +248,29 @@ public class Frame extends JPanel implements ActionListener, MouseListener, KeyL
 			}
 		}
 		if(arg0.getKeyCode() == 69 && player.hitbox.intersects(door.hitbox)) {
-			player.x = 0;
-			player.y = 0;
-			bg.x = 200;
-			bg.y = 200;
-			door.changeAppear();
-			bg.setBackground("New Piskel.png");
+			if(bg.normal) {
+				player.x = door.afterX-100;
+				player.y = door.afterY-200;
+				bg.x = 0;
+				bg.y = 0;
+				door.changeLoc();
+				bg.changeBackground();
+				basicHouse.setBackground("Bedroom.png");
+				player.scaleWidth *= 2;
+				player.scaleHeight *= 2;
+			}
+			else {
+				player.x = 850;
+				player.y = 440;
+				bg.x = -220;
+				bg.y = -440;
+				bg.goBack();
+				door.goBack(player.x+30, player.y+45);
+				basicHouse.setBackground("");
+				System.out.println("Good");
+				player.scaleWidth /= 2;
+				player.scaleHeight /= 2;
+			}
 		}
 		
 	}

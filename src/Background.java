@@ -17,7 +17,7 @@ public class Background{
 	double scaleHeight = 2; 		//change to scale image
 	boolean normal;
 	String currentLocation;
-	String returnLocation = "background_test";
+	String returnLocation = "background_test.png";
 	
 	public Background() {
 		forward = getImage("/imgs/" + "background_test.png"); //load the image for Tree
@@ -57,12 +57,9 @@ public class Background{
 		return y;
 	}
 	
-	public void setBackground(String link) {
+	public void changeBackground() {
 		forward = getImage("/imgs/");
-		if(link.equals("New Piskel.png")) {
-			normal = false;
-		}
-		currentLocation = link.substring(0,link.length()-4);
+		normal = false;
 	}
 	public void goBack() {
 		normal = true;
