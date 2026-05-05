@@ -33,8 +33,8 @@ public class Frame extends JPanel implements ActionListener, MouseListener, KeyL
 	//SimpleAudioPlayer backgroundMusic = new SimpleAudioPlayer("scifi.wav", false);
 	//	Music soundBang = new Music("bang.wav", false);
 	//	Music soundHaha = new Music("haha.wav", false);
-	Background bg = new Background(0,0);
-	Player player = new Player(850,440);
+	Background bg = new Background(-4000,-2000);
+	Player player = new Player(925,480);
 	Door door = new Door(850+250, 440 + 490, "hi", 500, 1075);
 	House basicHouse = new House(400,0);
 	//frame width/height
@@ -168,38 +168,38 @@ public class Frame extends JPanel implements ActionListener, MouseListener, KeyL
 		// TODO Auto-generated method stub
 		if(bg.normal) {
 			if(arg0.getKeyCode() == 87) {
-				bg.setVy(2);
-				door.setVy(2);
+				bg.setVy(20);
+				door.setVy(20);
 			}
 	
 			if(arg0.getKeyCode() == 83) {
-				bg.setVy(-2);
-				door.setVy(-2);
+				bg.setVy(-20);
+				door.setVy(-20);
 			}
 			
 			if(arg0.getKeyCode() == 68) {
-				bg.setVx(-2);
-				door.setVx(-2);
+				bg.setVx(-20);
+				door.setVx(-20);
 			}
 			if(arg0.getKeyCode() == 65) {
-				bg.setVx(2);
-				door.setVx(2);
+				bg.setVx(20);
+				door.setVx(20);
 			}
 		}
 		else {
 			if(arg0.getKeyCode() == 87) {
-				player.setVy(-2);
+				player.setVy(-20);
 			}
 	
 			if(arg0.getKeyCode() == 83) {
-				player.setVy(2);
+				player.setVy(20);
 			}
 			
 			if(arg0.getKeyCode() == 68) {
-				player.setVx(2);
+				player.setVx(20);
 			}
 			if(arg0.getKeyCode() == 65) {
-				player.setVx(-2);
+				player.setVx(-20);
 			}
 		}
 		

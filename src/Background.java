@@ -13,14 +13,14 @@ public class Background{
 	int width, height;
 	int x, y;						//position of the object
 	int vx, vy;						//movement variables
-	double scaleWidth = 2;		//change to scale image
-	double scaleHeight = 2; 		//change to scale image
+	double scaleWidth = 18;		//change to scale image
+	double scaleHeight = 18; 		//change to scale image
 	boolean normal;
 	String currentLocation;
-	String returnLocation = "background_test.png";
+	String returnLocation = "bg map (2).png";
 	
 	public Background() {
-		forward = getImage("/imgs/" + "background_test.png"); //load the image for Tree
+		forward = getImage("/imgs/" + "bg map (2).png"); //load the image for Tree
 		normal = true;
 
 		//alter these
@@ -31,7 +31,7 @@ public class Background{
 		vy = 0;
 		
 		tx = AffineTransform.getTranslateInstance(0, 0);
-		currentLocation = "background_test";
+		currentLocation = "bg map (2)";
 		init(x, y); 				//initialize the location of the images
 									//use your variables
 		
