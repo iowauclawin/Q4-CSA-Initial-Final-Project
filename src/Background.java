@@ -50,6 +50,9 @@ public class Background{
 	public void setVy(int y) {
 		vy = y;
 	}
+	public int getVx() {
+		return vx;
+	}
 	public int getX() {
 		return x;
 	}

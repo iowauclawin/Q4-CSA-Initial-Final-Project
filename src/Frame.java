@@ -33,7 +33,7 @@ public class Frame extends JPanel implements ActionListener, MouseListener, KeyL
 	//SimpleAudioPlayer backgroundMusic = new SimpleAudioPlayer("scifi.wav", false);
 	//	Music soundBang = new Music("bang.wav", false);
 	//	Music soundHaha = new Music("haha.wav", false);
-	Background bg = new Background(-4000,-2000);
+	Background bg = new Background(-13000,-10000);
 	Player player = new Player(925,480);
 	Door door = new Door(850+250, 440 + 490, "hi", 500, 1075);
 	House basicHouse = new House(400,0);
@@ -57,8 +57,17 @@ public class Frame extends JPanel implements ActionListener, MouseListener, KeyL
 		
 		basicHouse.paint(g);
 		door.paint(g);
-		player.paint(g);
 		
+		if(bg.getVx() > 0) {
+			player.setMovement("character_moving_left.gif");
+		}
+		else if(bg.getVx() < 0) {
+			player.setMovement("character_moving_right.gif");
+		}
+		else {
+			player.setMovement("character_v2.png");
+		}
+		player.paint(g);
 		g.setColor(Color.BLUE);
 		g.drawRect((int)door.hitbox.getX(),(int) door.hitbox.getY(), (int)door.hitbox.getWidth(), (int)door.hitbox.getHeight());
 		g.setColor(Color.RED);

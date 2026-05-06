@@ -44,7 +44,9 @@ public class Player{
 		hitbox = new Rectangle(x+30,y, width, height);
 		init(x,y);
 	}
-	
+	public void setMovement(String dir) {
+		forward = getImage("/imgs/" + dir);
+	}
 	
 	public void setVx(int x) {
 		vx = x;
