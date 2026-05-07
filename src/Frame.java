@@ -35,7 +35,7 @@ public class Frame extends JPanel implements ActionListener, MouseListener, KeyL
 	//	Music soundHaha = new Music("haha.wav", false);
 	Background bg = new Background(-13000,-10000);
 	Player player = new Player(925,480);
-	Door door = new Door(850+250, 440 + 490, "hi", 500, 1075);
+	Door door = new Door(1300, 100, "mphouse_close.png", 500, 1075);
 	House basicHouse = new House(400,0);
 	//frame width/height
 	int width = 2560;
@@ -58,10 +58,10 @@ public class Frame extends JPanel implements ActionListener, MouseListener, KeyL
 		basicHouse.paint(g);
 		door.paint(g);
 		
-		if(bg.getVx() > 0) {
+		if(bg.getVx() > 0 || player.getVx() < 0) {
 			player.setMovement("character_moving_left.gif");
 		}
-		else if(bg.getVx() < 0) {
+		else if(bg.getVx() < 0 || player.getVx() > 0) {
 			player.setMovement("character_moving_right.gif");
 		}
 		else {
@@ -260,8 +260,6 @@ public class Frame extends JPanel implements ActionListener, MouseListener, KeyL
 			if(bg.normal) {
 				player.x = door.afterX-100;
 				player.y = door.afterY-200;
-				bg.x = 0;
-				bg.y = 0;
 				door.changeLoc();
 				bg.changeBackground();
 				basicHouse.setBackground("Bedroom.png");
@@ -269,10 +267,9 @@ public class Frame extends JPanel implements ActionListener, MouseListener, KeyL
 				player.scaleHeight *= 2;
 			}
 			else {
-				player.x = 850;
-				player.y = 440;
-				bg.x = -220;
-				bg.y = -440;
+				player.x = 925;
+				player.y = 480;
+				
 				bg.goBack();
 				door.goBack(player.x+30, player.y+45);
 				basicHouse.setBackground("");

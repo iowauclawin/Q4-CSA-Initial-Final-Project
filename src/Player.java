@@ -48,6 +48,10 @@ public class Player{
 		forward = getImage("/imgs/" + dir);
 	}
 	
+	public int getVx() {
+		return vx;
+	}
+	
 	public void setVx(int x) {
 		vx = x;
 	}

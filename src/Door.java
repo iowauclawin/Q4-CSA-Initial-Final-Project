@@ -14,8 +14,8 @@ public class Door{
 	int width, height;
 	int x, y;						//position of the object
 	int vx, vy;						//movement variables
-	double scaleWidth = 2.0;		//change to scale image
-	double scaleHeight = 2.0; 		//change to scale image
+	double scaleWidth = 18.0;		//change to scale image
+	double scaleHeight = 18.0; 		//change to scale image
 	boolean keyPut = false;
 	Rectangle hitbox;
 	boolean locChange = false;
@@ -24,7 +24,7 @@ public class Door{
 	int afterX, afterY;
 	
 	public Door() {
-		forward = getImage("/imgs/" + "test.gif"); //load the image for Tree
+		 //load the image for Tree
 
 		//alter these
 
@@ -42,6 +42,7 @@ public class Door{
 	
 	public Door(int x, int y, String location, int afterX, int afterY) {
 		this();
+		forward = getImage("/imgs/" + location);
 		this.x = x;
 		this.y = y;
 		startingX = x;
@@ -74,6 +75,8 @@ public class Door{
 			x = afterX;
 			y = afterY;
 		}
+		scaleWidth = 2.0;
+		scaleHeight = 2.0;
 	}
 	
 	public void goBack(int x, int y) {
@@ -82,6 +85,8 @@ public class Door{
 			this.x = x;
 			this.y = y;
 		}
+		scaleWidth = 18.0;
+		scaleHeight = 18.0;
 	}
 	
 	public void paint(Graphics g) {
