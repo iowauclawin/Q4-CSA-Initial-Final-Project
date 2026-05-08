@@ -35,7 +35,7 @@ public class Frame extends JPanel implements ActionListener, MouseListener, KeyL
 	//	Music soundHaha = new Music("haha.wav", false);
 	Background bg = new Background(-13000,-10000);
 	Player player = new Player(925,480);
-	Door door = new Door(1300, 100, "mphouse_close.png", 500, 1075);
+	Door door = new Door(1300, 100, "mphouse_close.png", 500, 1075, 100, 50, 300, 10, 11, 32, 32);
 	House basicHouse = new House(400,0);
 	//frame width/height
 	int width = 2560;
@@ -69,13 +69,24 @@ public class Frame extends JPanel implements ActionListener, MouseListener, KeyL
 		}
 		player.paint(g);
 		g.setColor(Color.BLUE);
-		g.drawRect((int)door.hitbox.getX(),(int) door.hitbox.getY(), (int)door.hitbox.getWidth(), (int)door.hitbox.getHeight());
+		g.drawRect((int)door.buildingHitbox.getX(),(int) door.buildingHitbox.getY(), (int)door.buildingHitbox.getWidth(), (int)door.buildingHitbox.getHeight());
+		
+		g.setColor(Color.GREEN);
+		g.drawRect((int)door.doorHitbox.getX(),(int) door.doorHitbox.getY(), (int)door.doorHitbox.getWidth(), (int)door.doorHitbox.getHeight());
+		
 		g.setColor(Color.RED);
 		g.drawRect((int)player.hitbox.getX(), (int)player.hitbox.getY(), (int)player.hitbox.getWidth(), (int)player.hitbox.getHeight());
 		
-		if(player.hitbox.intersects(door.hitbox)) {
-			g.drawString("Press E to Enter", (int)door.hitbox.getX(), (int)(door.hitbox.getY()-20));
+		if(player.hitbox.intersects(door.buildingHitbox)) {
+			if(player.hitbox.intersects(door.doorHitbox)) {
+				g.drawString("Press E to Enter", (int)door.doorHitbox.getX()+15, (int)(door.doorHitbox.getY()-10));
+			}
+			else {
+				bg.setVy(-5);
+				door.setVy(-5);
+			}
 		}
+		
 		
 		
 		//enhanced for loop for reading is nice
@@ -177,38 +188,38 @@ public class Frame extends JPanel implements ActionListener, MouseListener, KeyL
 		// TODO Auto-generated method stub
 		if(bg.normal) {
 			if(arg0.getKeyCode() == 87) {
-				bg.setVy(20);
-				door.setVy(20);
+				bg.setVy(5);
+				door.setVy(5);
 			}
 	
 			if(arg0.getKeyCode() == 83) {
-				bg.setVy(-20);
-				door.setVy(-20);
+				bg.setVy(-5);
+				door.setVy(-5);
 			}
 			
 			if(arg0.getKeyCode() == 68) {
-				bg.setVx(-20);
-				door.setVx(-20);
+				bg.setVx(-5);
+				door.setVx(-5);
 			}
 			if(arg0.getKeyCode() == 65) {
-				bg.setVx(20);
-				door.setVx(20);
+				bg.setVx(5);
+				door.setVx(5);
 			}
 		}
 		else {
 			if(arg0.getKeyCode() == 87) {
-				player.setVy(-20);
+				player.setVy(-5);
 			}
 	
 			if(arg0.getKeyCode() == 83) {
-				player.setVy(20);
+				player.setVy(-5);
 			}
 			
 			if(arg0.getKeyCode() == 68) {
-				player.setVx(20);
+				player.setVx(-5);
 			}
 			if(arg0.getKeyCode() == 65) {
-				player.setVx(-20);
+				player.setVx(-5);
 			}
 		}
 		
@@ -256,7 +267,7 @@ public class Frame extends JPanel implements ActionListener, MouseListener, KeyL
 				player.setVx(0);
 			}
 		}
-		if(arg0.getKeyCode() == 69 && player.hitbox.intersects(door.hitbox)) {
+		if(arg0.getKeyCode() == 69 && player.hitbox.intersects(door.doorHitbox)) {
 			if(bg.normal) {
 				player.x = door.afterX-100;
 				player.y = door.afterY-200;

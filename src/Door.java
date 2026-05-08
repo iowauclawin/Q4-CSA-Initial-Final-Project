@@ -17,11 +17,15 @@ public class Door{
 	double scaleWidth = 18.0;		//change to scale image
 	double scaleHeight = 18.0; 		//change to scale image
 	boolean keyPut = false;
-	Rectangle hitbox;
+	Rectangle buildingHitbox;
+	Rectangle doorHitbox;
 	boolean locChange = false;
 	String location;
 	int startingX, startingY;
 	int afterX, afterY;
+	int minusBottom;
+	int doorX, doorY;
+	int doorWidth, doorHeight;
 	
 	public Door() {
 		 //load the image for Tree
@@ -40,7 +44,7 @@ public class Door{
 		
 	}
 	
-	public Door(int x, int y, String location, int afterX, int afterY) {
+	public Door(int x, int y, String location, int afterX, int afterY, int minusBottom, int doorX, int doorY, int doorWidth, int doorHeight, int pixelWidth, int pixelHeight) {
 		this();
 		forward = getImage("/imgs/" + location);
 		this.x = x;
@@ -50,9 +54,16 @@ public class Door{
 		this.afterX = afterX;
 		this.afterY = afterY;
 		this.location = location;
-		width = 64;
-		height = 64;
-		hitbox = new Rectangle(x, y-50, width, height);
+		width = pixelWidth;
+		height = pixelHeight;
+		buildingHitbox = new Rectangle(x, y-50, width, height);
+		doorHitbox = new Rectangle(doorX, doorY, doorWidth, doorHeight);
+		this.minusBottom = minusBottom;
+		this.doorX = doorX;
+		this.doorY = doorY;
+		this.doorWidth = doorWidth;
+		this.doorHeight = doorHeight;
+		
 		init(x,y);
 	}
 	
@@ -95,8 +106,8 @@ public class Door{
 		
 		x+=vx;
 		y+=vy;	
-		hitbox.setFrame(x,y,width,height);
-		
+		buildingHitbox.setFrame(x,y,width* scaleWidth,height* scaleHeight - minusBottom);
+		doorHitbox.setFrame(x + doorX, y + doorY, doorWidth* scaleWidth, doorHeight* scaleHeight);
 				init(x,y);
 		
 			
