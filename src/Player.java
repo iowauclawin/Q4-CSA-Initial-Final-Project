@@ -18,6 +18,9 @@ public class Player{
 	double scaleHeight = 2; 		//change to scale image
 	Rectangle hitbox;
 	boolean movementNormal = true;
+	int hp;
+	int attack;
+	int defence;
 	
 	public Player() {
 		forward = getImage("/imgs/" + "character_v2.png"); //load the image for Tree
@@ -34,6 +37,9 @@ public class Player{
 		
 		init(x, y); 				//initialize the location of the images
 									//use your variables
+		hp = 51;
+		defence = 49;
+		attack = 20;
 		
 	}
 	
@@ -64,6 +70,14 @@ public class Player{
 	public int getY() {
 		return y;
 	}
+	
+	public void setX(int x) {
+		this.x = x;
+	}
+	public void setY(int y) {
+		this.y = y;
+	}
+	
 
 	public void paint(Graphics g) {
 		//these are the 2 lines of code needed draw an image on the screen

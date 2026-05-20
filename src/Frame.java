@@ -35,8 +35,12 @@ public class Frame extends JPanel implements ActionListener, MouseListener, KeyL
 	//	Music soundHaha = new Music("haha.wav", false);
 	Background bg = new Background(-13000,-10000);
 	Player player = new Player(925,480);
-	Door door = new Door(1300, 100, "mphouse_close.png", 500, 1075, 100, 50, 300, 10, 11, 32, 32);
+	Door door = new Door(1300, 100, "mphouse_close.png", 490, 1060, 100, 50, 300, 10, 11, 32, 32, "Doorway.png");
 	House basicHouse = new House(400,0);
+	Enemy enemy1 = new Enemy(200, 200, 32, 32, "test.gif");
+	boolean battleMode = false;
+	Font healthFont = new Font("Times New Roman", Font.BOLD, 70);
+	
 	//frame width/height
 	int width = 2560;
 	int height = 1440;	
@@ -51,42 +55,88 @@ public class Frame extends JPanel implements ActionListener, MouseListener, KeyL
 	/* paint the objects */
 	public void paint(Graphics g) {
 		super.paintComponent(g);
-		g.setFont(timeFont);
-		bg.paint(g);
 		
-		
-		basicHouse.paint(g);
-		door.paint(g);
-		
-		if(bg.getVx() > 0 || player.getVx() < 0) {
-			player.setMovement("character_moving_left.gif");
-		}
-		else if(bg.getVx() < 0 || player.getVx() > 0) {
-			player.setMovement("character_moving_right.gif");
-		}
-		else {
-			player.setMovement("character_v2.png");
-		}
-		player.paint(g);
-		g.setColor(Color.BLUE);
-		g.drawRect((int)door.buildingHitbox.getX(),(int) door.buildingHitbox.getY(), (int)door.buildingHitbox.getWidth(), (int)door.buildingHitbox.getHeight());
-		
-		g.setColor(Color.GREEN);
-		g.drawRect((int)door.doorHitbox.getX(),(int) door.doorHitbox.getY(), (int)door.doorHitbox.getWidth(), (int)door.doorHitbox.getHeight());
-		
-		g.setColor(Color.RED);
-		g.drawRect((int)player.hitbox.getX(), (int)player.hitbox.getY(), (int)player.hitbox.getWidth(), (int)player.hitbox.getHeight());
-		
-		if(player.hitbox.intersects(door.buildingHitbox)) {
-			if(player.hitbox.intersects(door.doorHitbox)) {
-				g.drawString("Press E to Enter", (int)door.doorHitbox.getX()+15, (int)(door.doorHitbox.getY()-10));
+		if(battleMode == false) {
+			g.setFont(timeFont);
+			bg.paint(g);
+			enemy1.scaleWidth = 2;
+			enemy1.scaleHeight = 2;
+			enemy1.paint(g);
+			player.scaleWidth = 2;
+			player.scaleHeight = 2;
+			
+			basicHouse.paint(g);
+			door.paint(g);
+			
+			if(bg.getVx() > 0 || player.getVx() < 0) {
+				player.setMovement("character_moving_left.gif");
+			}
+			else if(bg.getVx() < 0 || player.getVx() > 0) {
+				player.setMovement("character_moving_right.gif");
 			}
 			else {
-				bg.setVy(-5);
-				door.setVy(-5);
+				player.setMovement("character_v2.png");
 			}
+			player.paint(g);
+			g.setColor(Color.BLUE);
+			g.drawRect((int)door.buildingHitbox.getX(),(int) door.buildingHitbox.getY(), (int)door.buildingHitbox.getWidth(), (int)door.buildingHitbox.getHeight());
+			
+			g.drawRect((int)enemy1.hitbox.getX(), (int)enemy1.hitbox.getY(), (int)enemy1.hitbox.getWidth(), (int)enemy1.hitbox.getHeight());
+			
+			g.setColor(Color.GREEN);
+			g.drawRect((int)door.doorHitbox.getX(),(int) door.doorHitbox.getY(), (int)door.doorHitbox.getWidth(), (int)door.doorHitbox.getHeight());
+			
+			g.setColor(Color.RED);
+			g.drawRect((int)player.hitbox.getX(), (int)player.hitbox.getY(), (int)player.hitbox.getWidth(), (int)player.hitbox.getHeight());
+			
+			
+			
+			if(player.hitbox.intersects(door.buildingHitbox)) {
+				if(player.hitbox.intersects(door.doorHitbox)) {
+					g.drawString("Press E to Enter", (int)door.doorHitbox.getX()+15, (int)(door.doorHitbox.getY()-10));
+				}
+				else {
+				//	if()
+					bg.setVy(0);
+					door.setVy(0);
+					bg.setVx(0);
+					door.setVx(0);
+				}
+			}
+			if(bg.normal == false) {
+				if(player.hitbox.intersects(door.doorHitbox)) {
+					g.drawString("Press E to Enter", (int)door.doorHitbox.getX()+15, (int)(door.doorHitbox.getY()-10));
+				}
+			}
+			if(player.hitbox.intersects(enemy1.hitbox)) {
+				g.drawString("Press E to Fight", (int)enemy1.hitbox.getX()+15, (int)(enemy1.hitbox.getY()-10));
+			}
+			
 		}
-		
+		else {
+			player.setX(300);
+			player.setY(500);
+			player.scaleWidth = 4;
+			player.scaleHeight = 4;
+			player.paint(g);
+			enemy1.setX(1400);
+			enemy1.setY(600);
+			enemy1.scaleWidth = 4;
+			enemy1.scaleHeight = 4;
+			enemy1.paint(g);
+			g.setFont(healthFont);
+			g.drawString("HP: " + player.hp, (int)player.hitbox.getX()+10, (int)(player.hitbox.getY()-10));
+			
+			g.setFont(myFont);
+			
+			g.drawString("Press E to normal attack and R to special attack", 500, 1200);
+			
+			if(true) {
+				player.setMovement("Basic_Attack_Animation.gif");
+			}
+				
+				
+		}
 		
 		
 		//enhanced for loop for reading is nice
@@ -145,6 +195,11 @@ public class Frame extends JPanel implements ActionListener, MouseListener, KeyL
 		f.setVisible(true);
 	}
 	
+	public void stopMovement(boolean normal) {
+		if(normal == true) {
+			
+		}
+	}
 	
 	@Override
 	public void mouseClicked(MouseEvent arg0) {
@@ -186,108 +241,134 @@ public class Frame extends JPanel implements ActionListener, MouseListener, KeyL
 	@Override
 	public void keyPressed(KeyEvent arg0) {
 		// TODO Auto-generated method stub
-		if(bg.normal) {
-			if(arg0.getKeyCode() == 87) {
-				bg.setVy(5);
-				door.setVy(5);
+		if(battleMode == false) {
+			if(bg.normal) {
+				if(arg0.getKeyCode() == 87) {
+					bg.setVy(5);
+					door.setVy(5);
+					enemy1.setVy(5);
+				}
+		
+				if(arg0.getKeyCode() == 83) {
+					bg.setVy(-5);
+					door.setVy(-5);
+					enemy1.setVy(-5);
+				}
+				
+				if(arg0.getKeyCode() == 68) {
+					bg.setVx(-5);
+					door.setVx(-5);
+					enemy1.setVx(-5);
+				}
+				if(arg0.getKeyCode() == 65) {
+					bg.setVx(5);
+					door.setVx(5);
+					enemy1.setVx(5);
+				}
 			}
-	
-			if(arg0.getKeyCode() == 83) {
-				bg.setVy(-5);
-				door.setVy(-5);
-			}
-			
-			if(arg0.getKeyCode() == 68) {
-				bg.setVx(-5);
-				door.setVx(-5);
-			}
-			if(arg0.getKeyCode() == 65) {
-				bg.setVx(5);
-				door.setVx(5);
+			else {
+				if(arg0.getKeyCode() == 87) {
+					player.setVy(-5);
+				}
+		
+				if(arg0.getKeyCode() == 83) {
+					player.setVy(5);
+				}
+				
+				if(arg0.getKeyCode() == 68) {
+					player.setVx(5);
+				}
+				if(arg0.getKeyCode() == 65) {
+					player.setVx(-5);
+				}
 			}
 		}
 		else {
-			if(arg0.getKeyCode() == 87) {
-				player.setVy(-5);
-			}
-	
-			if(arg0.getKeyCode() == 83) {
-				player.setVy(-5);
-			}
 			
-			if(arg0.getKeyCode() == 68) {
-				player.setVx(-5);
-			}
-			if(arg0.getKeyCode() == 65) {
-				player.setVx(-5);
-			}
 		}
 		
+		
 		System.out.println(bg.getX() + " " + bg.getY());
-//		System.out.println(arg0.getKeyCode());
+		System.out.println(arg0.getKeyCode());
 		
 	}
 
 	@Override
 	public void keyReleased(KeyEvent arg0) {
 		// TODO Auto-generated method stub
-		if(bg.normal == true) {
-			if(arg0.getKeyCode() == 87) {
-				bg.setVy(0);
-				door.setVy(0);
+		if(battleMode == false) {
+			if(bg.normal == true) {
+				if(arg0.getKeyCode() == 87) {
+					bg.setVy(0);
+					door.setVy(0);
+					enemy1.setVy(0);
+				}
+		
+				if(arg0.getKeyCode() == 83) {
+					bg.setVy(0);
+					door.setVy(0);
+					enemy1.setVy(0);
+				}
+				
+				if(arg0.getKeyCode() == 68) {
+					bg.setVx(0);
+					door.setVx(0);
+					enemy1.setVx(0);
+				}
+				if(arg0.getKeyCode() == 65) {
+					bg.setVx(0);
+					door.setVx(0);
+					enemy1.setVx(0);
+				}
 			}
+			else {
+				if(arg0.getKeyCode() == 87) {
+					player.setVy(0);
+				}
+		
+				if(arg0.getKeyCode() == 83) {
+					player.setVy(0);
+				}
+				
+				if(arg0.getKeyCode() == 68) {
+					player.setVx(0);
+				}
+				if(arg0.getKeyCode() == 65) {
+					player.setVx(0);
+				}
+			}
+			if(arg0.getKeyCode() == 69 && player.hitbox.intersects(door.doorHitbox)) {
+				if(bg.normal) {
+					player.x = door.afterX-100;
+					player.y = door.afterY-200;
+					door.changeLoc();
+					bg.changeBackground();
+					basicHouse.setBackground("Bedroom.png");
+					player.scaleWidth *= 2;
+					player.scaleHeight *= 2;
+					enemy1.changeLoc("");
+				}
+				else {
+					player.x = 925;
+					player.y = 480;
+					
+					bg.goBack();
+					door.goBack(player.x+30, player.y+45);
+					basicHouse.setBackground("");
+					System.out.println("Good");
+					player.scaleWidth /= 2;
+					player.scaleHeight /= 2;
+					enemy1.changeLoc("test.gif");
 	
-			if(arg0.getKeyCode() == 83) {
-				bg.setVy(0);
-				door.setVy(0);
+				}
 			}
-			
-			if(arg0.getKeyCode() == 68) {
-				bg.setVx(0);
-				door.setVx(0);
-			}
-			if(arg0.getKeyCode() == 65) {
-				bg.setVx(0);
-				door.setVx(0);
+			if(player.hitbox.intersects(enemy1.hitbox) && arg0.getKeyCode() == 69) {
+				battleMode = true;
+				System.out.println("Success");
 			}
 		}
 		else {
-			if(arg0.getKeyCode() == 87) {
-				player.setVy(0);
-			}
-	
-			if(arg0.getKeyCode() == 83) {
-				player.setVy(0);
-			}
 			
-			if(arg0.getKeyCode() == 68) {
-				player.setVx(0);
-			}
-			if(arg0.getKeyCode() == 65) {
-				player.setVx(0);
-			}
-		}
-		if(arg0.getKeyCode() == 69 && player.hitbox.intersects(door.doorHitbox)) {
-			if(bg.normal) {
-				player.x = door.afterX-100;
-				player.y = door.afterY-200;
-				door.changeLoc();
-				bg.changeBackground();
-				basicHouse.setBackground("Bedroom.png");
-				player.scaleWidth *= 2;
-				player.scaleHeight *= 2;
-			}
-			else {
-				player.x = 925;
-				player.y = 480;
-				
-				bg.goBack();
-				door.goBack(player.x+30, player.y+45);
-				basicHouse.setBackground("");
-				System.out.println("Good");
-				player.scaleWidth /= 2;
-				player.scaleHeight /= 2;
-			}
 		}
 		
 	}

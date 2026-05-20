@@ -26,6 +26,7 @@ public class Door{
 	int minusBottom;
 	int doorX, doorY;
 	int doorWidth, doorHeight;
+	String doorAfter;
 	
 	public Door() {
 		 //load the image for Tree
@@ -44,7 +45,7 @@ public class Door{
 		
 	}
 	
-	public Door(int x, int y, String location, int afterX, int afterY, int minusBottom, int doorX, int doorY, int doorWidth, int doorHeight, int pixelWidth, int pixelHeight) {
+	public Door(int x, int y, String location, int afterX, int afterY, int minusBottom, int doorX, int doorY, int doorWidth, int doorHeight, int pixelWidth, int pixelHeight, String doorAfter) {
 		this();
 		forward = getImage("/imgs/" + location);
 		this.x = x;
@@ -63,7 +64,7 @@ public class Door{
 		this.doorY = doorY;
 		this.doorWidth = doorWidth;
 		this.doorHeight = doorHeight;
-		
+		this.doorAfter = doorAfter;
 		init(x,y);
 	}
 	
@@ -86,6 +87,7 @@ public class Door{
 			x = afterX;
 			y = afterY;
 		}
+		forward = getImage("/imgs/" + doorAfter);
 		scaleWidth = 2.0;
 		scaleHeight = 2.0;
 	}
@@ -96,8 +98,10 @@ public class Door{
 			this.x = x;
 			this.y = y;
 		}
+		forward = getImage("/imgs/" + location);
 		scaleWidth = 18.0;
 		scaleHeight = 18.0;
+		
 	}
 	
 	public void paint(Graphics g) {
@@ -106,9 +110,16 @@ public class Door{
 		
 		x+=vx;
 		y+=vy;	
-		buildingHitbox.setFrame(x,y,width* scaleWidth,height* scaleHeight - minusBottom);
-		doorHitbox.setFrame(x + doorX, y + doorY, doorWidth* scaleWidth, doorHeight* scaleHeight);
+		if(locChange == false) {
+			buildingHitbox.setFrame(x,y,width* scaleWidth,height* scaleHeight - minusBottom);
+			doorHitbox.setFrame(x + doorX, y + doorY, doorWidth* scaleWidth, doorHeight* scaleHeight);
+					init(x,y);
+		}
+		else {
+			buildingHitbox.setFrame(0, 0, 0, 0);
+			doorHitbox.setFrame(x, y, 63* scaleWidth, 30* scaleHeight);
 				init(x,y);
+		}
 		
 			
 		g2.drawImage(forward, tx, null);
