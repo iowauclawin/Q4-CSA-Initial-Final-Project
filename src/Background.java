@@ -60,8 +60,8 @@ public class Background{
 		return y;
 	}
 	
-	public void changeBackground() {
-		forward = getImage("/imgs/");
+	public void changeBackground(String place) {
+		forward = getImage("/imgs/" + place);
 		normal = false;
 	}
 	public void goBack() {

@@ -21,6 +21,7 @@ public class Enemy{
 	int hp;
 	int attack;
 	int defence;
+	int damageTaken;
 	
 	
 	public Enemy() {
@@ -36,13 +37,11 @@ public class Enemy{
 		
 		init(x, y); 				//initialize the location of the images
 									//use your variables
-		hp = 40;
-		defence = 10;
-		attack = 10;
-		
+
+		damageTaken = 0;
 	}
 	
-	public Enemy(int x, int y, int width, int height, String image) {
+	public Enemy(int x, int y, int width, int height, String image, int hp, int defence, int attack) {
 		this();
 		forward = getImage("/imgs/" + image);
 		this.x = x;
@@ -50,7 +49,13 @@ public class Enemy{
 		this.width = width;
 		this.height = height;
 		hitbox = new Rectangle(x,y, width, height);
+		this.hp = hp;
+		this.defence = defence;
+		this.attack = attack;
 		init(x,y);
+	}
+	public void setDamaged(int num) {
+		damageTaken += num;
 	}
 	
 	public int getVx() {

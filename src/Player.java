@@ -21,6 +21,10 @@ public class Player{
 	int hp;
 	int attack;
 	int defence;
+	int damageTaken;
+	int basicAttackTime = 85;
+	int specialAttackTime = 22;
+	int timer = 0;
 	
 	public Player() {
 		forward = getImage("/imgs/" + "character_v2.png"); //load the image for Tree
@@ -40,18 +44,27 @@ public class Player{
 		hp = 51;
 		defence = 49;
 		attack = 20;
+		damageTaken = 0;
 		
 	}
 	
-	public Player(int x, int y) {
+	public Player(int x, int y, int hp, int defence, int attack) {
 		this();
 		this.x = x;
 		this.y = y;
+		this.hp = hp;
+		this.defence = defence;
+		this.attack = attack;
 		hitbox = new Rectangle(x+30,y, width, height);
 		init(x,y);
 	}
 	public void setMovement(String dir) {
 		forward = getImage("/imgs/" + dir);
+	}
+	
+	
+	public void setDamaged(int num) {
+		damageTaken += num;
 	}
 	
 	public int getVx() {

@@ -34,12 +34,16 @@ public class Frame extends JPanel implements ActionListener, MouseListener, KeyL
 	//	Music soundBang = new Music("bang.wav", false);
 	//	Music soundHaha = new Music("haha.wav", false);
 	Background bg = new Background(-13000,-10000);
-	Player player = new Player(925,480);
+	Player player = new Player(925,480, 51, 49, 10);
 	Door door = new Door(1300, 100, "mphouse_close.png", 490, 1060, 100, 50, 300, 10, 11, 32, 32, "Doorway.png");
 	House basicHouse = new House(400,0);
-	Enemy enemy1 = new Enemy(200, 200, 32, 32, "test.gif");
+	Enemy enemy1 = new Enemy(200, 200, 32, 32, "test.gif", 30, 10, 10);
 	boolean battleMode = false;
 	Font healthFont = new Font("Times New Roman", Font.BOLD, 70);
+	boolean playerTurn = true;
+	boolean playerAttack = false;
+	boolean playerSpecialAttack = false;
+	int[] size = {2,4};
 	
 	//frame width/height
 	int width = 2560;
@@ -56,14 +60,14 @@ public class Frame extends JPanel implements ActionListener, MouseListener, KeyL
 	public void paint(Graphics g) {
 		super.paintComponent(g);
 		
-		if(battleMode == false) {
+		if(battleMode == false && bg.normal) {
 			g.setFont(timeFont);
 			bg.paint(g);
-			enemy1.scaleWidth = 2;
-			enemy1.scaleHeight = 2;
+			enemy1.scaleHeight = size[0];
+			enemy1.scaleWidth = size[0];
 			enemy1.paint(g);
-			player.scaleWidth = 2;
-			player.scaleHeight = 2;
+			player.scaleHeight = size[0];
+			player.scaleWidth = size[0];
 			
 			basicHouse.paint(g);
 			door.paint(g);
@@ -101,40 +105,61 @@ public class Frame extends JPanel implements ActionListener, MouseListener, KeyL
 					door.setVy(0);
 					bg.setVx(0);
 					door.setVx(0);
+					enemy1.setVx(0);
+					enemy1.setVy(0);
 				}
 			}
-			if(bg.normal == false) {
-				if(player.hitbox.intersects(door.doorHitbox)) {
-					g.drawString("Press E to Enter", (int)door.doorHitbox.getX()+15, (int)(door.doorHitbox.getY()-10));
-				}
-			}
+			
 			if(player.hitbox.intersects(enemy1.hitbox)) {
 				g.drawString("Press E to Fight", (int)enemy1.hitbox.getX()+15, (int)(enemy1.hitbox.getY()-10));
 			}
 			
 		}
+		else if(bg.normal == false) {
+			basicHouse.paint(g);
+			door.paint(g);
+			player.paint(g);
+			if(bg.normal == false) {
+				if(player.hitbox.intersects(door.doorHitbox)) {
+					g.drawString("Press E to Enter", (int)door.doorHitbox.getX()+15, (int)(door.doorHitbox.getY()-10));
+				}
+			}
+		}
 		else {
+			bg.paint(g);
 			player.setX(300);
 			player.setY(500);
-			player.scaleWidth = 4;
-			player.scaleHeight = 4;
+			player.scaleWidth = size[1];
+			player.scaleHeight = size[1];
 			player.paint(g);
 			enemy1.setX(1400);
 			enemy1.setY(600);
-			enemy1.scaleWidth = 4;
-			enemy1.scaleHeight = 4;
+			enemy1.scaleWidth = size[1];
+			enemy1.scaleHeight = size[1];
 			enemy1.paint(g);
 			g.setFont(healthFont);
-			g.drawString("HP: " + player.hp, (int)player.hitbox.getX()+10, (int)(player.hitbox.getY()-10));
+			g.drawString("HP: " + (player.hp-player.damageTaken), (int)player.hitbox.getX()+10, (int)(player.hitbox.getY()-10));
+			g.drawString("HP: " + (enemy1.hp-enemy1.damageTaken), (int)enemy1.hitbox.getX()+10, (int)(enemy1.hitbox.getY()-10));
+
 			
 			g.setFont(myFont);
 			
-			g.drawString("Press E to normal attack and R to special attack", 500, 1200);
+			g.drawString("Press F to normal attack and R to special attack", 500, 950);
 			
-			if(true) {
-				player.setMovement("Basic_Attack_Animation.gif");
+			if(playerAttack) {
+				if(player.basicAttackTime > player.timer) {
+					player.setMovement("Basic_Attack_Animation.gif");
+					player.timer++;
+				}
+				else {
+					player.timer = 0;
+					playerAttack = false;
+				}
 			}
-				
+			else {
+				player.setMovement("Attack Idle.png");
+			}
+			
 				
 		}
 		
@@ -148,7 +173,6 @@ public class Frame extends JPanel implements ActionListener, MouseListener, KeyL
 		
 		
 	}
-	
 	
 	public static void main(String[] arg) {
 		Frame f = new Frame();
@@ -342,10 +366,10 @@ public class Frame extends JPanel implements ActionListener, MouseListener, KeyL
 					player.x = door.afterX-100;
 					player.y = door.afterY-200;
 					door.changeLoc();
-					bg.changeBackground();
+					bg.changeBackground("");
 					basicHouse.setBackground("Bedroom.png");
-					player.scaleWidth *= 2;
-					player.scaleHeight *= 2;
+					player.scaleWidth = size[1];
+					player.scaleHeight = size[1];
 					enemy1.changeLoc("");
 				}
 				else {
@@ -353,11 +377,11 @@ public class Frame extends JPanel implements ActionListener, MouseListener, KeyL
 					player.y = 480;
 					
 					bg.goBack();
-					door.goBack(player.x+30, player.y+45);
+					door.goBack(player.x-78, player.y-380);
 					basicHouse.setBackground("");
 					System.out.println("Good");
-					player.scaleWidth /= 2;
-					player.scaleHeight /= 2;
+					player.scaleWidth = size[0];
+					player.scaleHeight = size[0];
 					enemy1.changeLoc("test.gif");
 	
 				}
@@ -372,11 +396,20 @@ public class Frame extends JPanel implements ActionListener, MouseListener, KeyL
 		}
 		
 	}
-
+	
 	@Override
 	public void keyTyped(KeyEvent arg0) {
 		// TODO Auto-generated method stub
-		
+		if(playerTurn && battleMode) {
+			if(arg0.getKeyChar() == 'f' || arg0.getKeyChar() == 'F') {
+				playerAttack = true;
+				enemy1.setDamaged(player.attack*(100-enemy1.defence)/100);
+				
+			}
+			else if(arg0.getKeyChar() == 'R' || arg0.getKeyChar() == 'r') {
+				playerSpecialAttack = true;
+			}
+		}
 	}
 
 }
