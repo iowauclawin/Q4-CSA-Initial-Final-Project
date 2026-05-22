@@ -307,9 +307,6 @@ public class Frame extends JPanel implements ActionListener, MouseListener, KeyL
 				}
 			}
 		}
-		else {
-			
-		}
 		
 		
 		System.out.println(bg.getX() + " " + bg.getY());
@@ -388,11 +385,9 @@ public class Frame extends JPanel implements ActionListener, MouseListener, KeyL
 			}
 			if(player.hitbox.intersects(enemy1.hitbox) && arg0.getKeyCode() == 69) {
 				battleMode = true;
+				bg.changeBattle();
 				System.out.println("Success");
 			}
-		}
-		else {
-			
 		}
 		
 	}

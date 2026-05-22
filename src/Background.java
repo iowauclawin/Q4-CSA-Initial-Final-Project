@@ -64,6 +64,9 @@ public class Background{
 		forward = getImage("/imgs/" + place);
 		normal = false;
 	}
+	public void changeBattle(){
+		forward = getImage("/imgs/worldsbestbattlebg.png");
+	}
 	public void goBack() {
 		normal = true;
 		forward = getImage("/imgs/" + returnLocation);
