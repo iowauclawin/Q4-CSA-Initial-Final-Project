@@ -13,7 +13,7 @@ public class BattleBackground{
 	int width, height;
 	int x, y;						//position of the object
 	int vx, vy;						//movement variables
-	double scaleWidth = 8;		//change to scale image
+	double scaleWidth = 8.52;		//change to scale image
 	double scaleHeight = 8; 		//change to scale image
 	boolean normal;
 	String currentLocation;

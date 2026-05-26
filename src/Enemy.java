@@ -23,6 +23,12 @@ public class Enemy{
 	int defence;
 	int damageTaken;
 	int charge = 0;
+	String idle;
+	int basicTimer;
+	int specialTimer;
+	int timer = 0;
+	String basicAttack;
+	String specialAttack;
 	
 	public Enemy() {
 		 //load the image for Tree
@@ -41,17 +47,22 @@ public class Enemy{
 		damageTaken = 0;
 	}
 	
-	public Enemy(int x, int y, int width, int height, String image, int hp, int defence, int attack) {
+	public Enemy(int x, int y, int width, int height, int hp, int defence, int attack, String image, String basicAttack, String specialAttack, int basicTimer, int specialTimer) {
 		this();
 		forward = getImage("/imgs/" + image);
 		this.x = x;
 		this.y = y;
 		this.width = width;
 		this.height = height;
+		idle = image;
 		hitbox = new Rectangle(x,y, width, height);
 		this.hp = hp;
 		this.defence = defence;
 		this.attack = attack;
+		this.basicTimer = basicTimer;
+		this.specialTimer = specialTimer;
+		this.basicAttack = basicAttack;
+		this.specialAttack = specialAttack;
 		init(x,y);
 	}
 	public void setDamaged(int num) {
@@ -81,8 +92,12 @@ public class Enemy{
 		this.y = y;
 	}
 	
-	public void changeLoc(String image) {
+	public void changeImg(String image) {
 		forward = getImage("/imgs/" + image);
+	}
+	
+	public void setIdle() {
+		forward = getImage("/imgs/" + idle);
 	}
 	
 	public void paint(Graphics g) {
@@ -91,7 +106,7 @@ public class Enemy{
 		
 		x+=vx;
 		y+=vy;	
-		hitbox.setFrame(x,y, width *scaleWidth, height *scaleHeight);
+		hitbox.setFrame(x+60,y+30, width *scaleWidth, height *scaleHeight);
 				init(x,y);
 		
 		g2.drawImage(forward, tx, null);

@@ -39,8 +39,10 @@ public class Frame extends JPanel implements ActionListener, MouseListener, KeyL
 	Player player = new Player(925,480, 51, 49, 10);
 	Door door = new Door(1300, 100, "mphouse_close.png", 490, 1060, 100, 50, 300, 10, 11, 32, 32, "Doorway.png");
 	House basicHouse = new House(400,0);
-	Enemy enemy1 = new Enemy(200, 200, 32, 32, "test.gif", 30, 10, 10);
+	Enemy enemy1 = new Enemy(200, 200, 64, 64, 50, 10, 10, "shark.png", "shark_emotional_damage.gif", "shark_carry_the_flame.gif", 84, 100);
 	BattleBackground battle = new BattleBackground(0,0);
+	Enemy currEnemy;
+	
 	
 	
 	boolean battleMode = false;
@@ -170,6 +172,35 @@ public class Frame extends JPanel implements ActionListener, MouseListener, KeyL
 				player.setMovement("Attack Idle.png");
 			}
 			
+			if(enemyAttack) {
+				if(currEnemy.timer < currEnemy.basicTimer) {
+					currEnemy.changeImg(currEnemy.basicAttack);
+					currEnemy.timer++;
+				}
+				else {
+					currEnemy.timer = 0;
+					enemyAttack = false;
+				}
+			}
+			else if(!enemyAttack && !enemySpecialAttack){
+				currEnemy.setIdle();
+			}
+			
+			if(enemySpecialAttack) {
+				if(currEnemy.timer < currEnemy.specialTimer) {
+					currEnemy.changeImg(currEnemy.specialAttack);
+					currEnemy.timer++;
+				}
+				else {
+					currEnemy.timer = 0;
+					enemySpecialAttack = false;
+				}
+			}
+			else if(!enemyAttack && !enemySpecialAttack) {
+				currEnemy.setIdle();
+			}
+			
+			
 		
 			
 			if(enemy1.damageTaken >= enemy1.hp) {
@@ -181,6 +212,16 @@ public class Frame extends JPanel implements ActionListener, MouseListener, KeyL
 					player.setMiddle();
 					enemy1.damageTaken = 0;
 				}
+			}
+			if(player.damageTaken >= player.hp) {
+				g.setFont(battleEnd);
+				g.drawString("You Lose!", 900, 200);
+				battleEndTimer++;
+			}
+			if(battleEndTimer == 120) {
+				battleMode = false;
+				player.setMiddle();
+				player.damageTaken = 0;
 			}
 			
 				
@@ -390,7 +431,7 @@ public class Frame extends JPanel implements ActionListener, MouseListener, KeyL
 					basicHouse.setBackground("Bedroom.png");
 					player.scaleWidth = size[1];
 					player.scaleHeight = size[1];
-					enemy1.changeLoc("");
+					currEnemy.changeImg("");
 				}
 				else {
 					player.x = 925;
@@ -402,13 +443,13 @@ public class Frame extends JPanel implements ActionListener, MouseListener, KeyL
 					System.out.println("Good");
 					player.scaleWidth = size[0];
 					player.scaleHeight = size[0];
-					enemy1.changeLoc("test.gif");
+					currEnemy.setIdle();
 	
 				}
 			}
 			if(player.hitbox.intersects(enemy1.hitbox) && arg0.getKeyCode() == 69) {
 				battleMode = true;
-				System.out.println("Success");
+				currEnemy = enemy1;
 			}
 		}
 		
@@ -423,19 +464,22 @@ public class Frame extends JPanel implements ActionListener, MouseListener, KeyL
 				enemy1.setDamaged(player.attack*(100-enemy1.defence)/100);
 				
 			}
-			else if(arg0.getKeyChar() == 'R' || arg0.getKeyChar() == 'r') {
+			else if(player.charge >= 3 && (arg0.getKeyChar() == 'R' || arg0.getKeyChar() == 'r')) {
 				playerSpecialAttack = true;
 			}
 			playerTurn = false;
 		}
+		
 		else if(battleMode && !playerTurn && (!playerAttack || !playerSpecialAttack)) {
-			if(enemy1.charge == 3) {
+			if(currEnemy.charge == 3) {
 				enemySpecialAttack = true;
 			}
 			else {
 				enemyAttack = true;
-				player.setDamaged(enemy1.attack*(100-player.defence)/100);
+				player.setDamaged(currEnemy.attack*(100-player.defence)/100);
+				currEnemy.charge++;
 			}
+			playerTurn = true;
 		}
 	}
 
