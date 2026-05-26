@@ -22,7 +22,7 @@ public class Enemy{
 	int attack;
 	int defence;
 	int damageTaken;
-	
+	int charge = 0;
 	
 	public Enemy() {
 		 //load the image for Tree

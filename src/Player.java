@@ -25,6 +25,7 @@ public class Player{
 	int basicAttackTime = 85;
 	int specialAttackTime = 22;
 	int timer = 0;
+	int charge = 0;
 	
 	public Player() {
 		forward = getImage("/imgs/" + "character_v2.png"); //load the image for Tree
@@ -61,7 +62,10 @@ public class Player{
 	public void setMovement(String dir) {
 		forward = getImage("/imgs/" + dir);
 	}
-	
+	public void setMiddle() {
+		x = 925;
+		y = 480;
+	}
 	
 	public void setDamaged(int num) {
 		damageTaken += num;

@@ -30,6 +30,8 @@ public class Frame extends JPanel implements ActionListener, MouseListener, KeyL
 	
 	
 	Font myFont = new Font("Courier", Font.BOLD, 40);
+	
+	Font battleEnd = new Font("SansSerif", Font.BOLD, 80);
 	//SimpleAudioPlayer backgroundMusic = new SimpleAudioPlayer("scifi.wav", false);
 	//	Music soundBang = new Music("bang.wav", false);
 	//	Music soundHaha = new Music("haha.wav", false);
@@ -38,12 +40,20 @@ public class Frame extends JPanel implements ActionListener, MouseListener, KeyL
 	Door door = new Door(1300, 100, "mphouse_close.png", 490, 1060, 100, 50, 300, 10, 11, 32, 32, "Doorway.png");
 	House basicHouse = new House(400,0);
 	Enemy enemy1 = new Enemy(200, 200, 32, 32, "test.gif", 30, 10, 10);
+	BattleBackground battle = new BattleBackground(0,0);
+	
+	
 	boolean battleMode = false;
 	Font healthFont = new Font("Times New Roman", Font.BOLD, 70);
 	boolean playerTurn = true;
 	boolean playerAttack = false;
 	boolean playerSpecialAttack = false;
+	boolean enemyAttack = false;
+	boolean enemySpecialAttack = false;
+	
 	int[] size = {2,4};
+	int battleEndTimer = 0;
+	
 	
 	//frame width/height
 	int width = 2560;
@@ -126,7 +136,7 @@ public class Frame extends JPanel implements ActionListener, MouseListener, KeyL
 			}
 		}
 		else {
-			bg.paint(g);
+			battle.paint(g);
 			player.setX(300);
 			player.setY(500);
 			player.scaleWidth = size[1];
@@ -158,6 +168,19 @@ public class Frame extends JPanel implements ActionListener, MouseListener, KeyL
 			}
 			else {
 				player.setMovement("Attack Idle.png");
+			}
+			
+		
+			
+			if(enemy1.damageTaken >= enemy1.hp) {
+				g.setFont(battleEnd);
+				g.drawString("You Win!", 900, 200);
+				battleEndTimer++;
+				if(battleEndTimer == 120) {
+					battleMode = false;
+					player.setMiddle();
+					enemy1.damageTaken = 0;
+				}
 			}
 			
 				
@@ -310,7 +333,7 @@ public class Frame extends JPanel implements ActionListener, MouseListener, KeyL
 		
 		
 		System.out.println(bg.getX() + " " + bg.getY());
-		System.out.println(arg0.getKeyCode());
+	//	System.out.println(arg0.getKeyCode());
 		
 	}
 
@@ -385,7 +408,6 @@ public class Frame extends JPanel implements ActionListener, MouseListener, KeyL
 			}
 			if(player.hitbox.intersects(enemy1.hitbox) && arg0.getKeyCode() == 69) {
 				battleMode = true;
-				bg.changeBattle();
 				System.out.println("Success");
 			}
 		}
@@ -403,6 +425,16 @@ public class Frame extends JPanel implements ActionListener, MouseListener, KeyL
 			}
 			else if(arg0.getKeyChar() == 'R' || arg0.getKeyChar() == 'r') {
 				playerSpecialAttack = true;
+			}
+			playerTurn = false;
+		}
+		else if(battleMode && !playerTurn && (!playerAttack || !playerSpecialAttack)) {
+			if(enemy1.charge == 3) {
+				enemySpecialAttack = true;
+			}
+			else {
+				enemyAttack = true;
+				player.setDamaged(enemy1.attack*(100-player.defence)/100);
 			}
 		}
 	}
