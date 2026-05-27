@@ -36,11 +36,17 @@ public class Frame extends JPanel implements ActionListener, MouseListener, KeyL
 	//	Music soundBang = new Music("bang.wav", false);
 	//	Music soundHaha = new Music("haha.wav", false);
 	Background bg = new Background(-13000,-10000);
-	Player player = new Player(925,480, 51, 49, 10);
-	Door door = new Door(1300, 100, "mphouse_close.png", 490, 1060, 100, 50, 300, 10, 11, 32, 32, "Doorway.png");
+	//Player player = new Player(925,480, 51, 49, 10);
+	Player player = new Player(740,350, 51, 49, 10);
+		
+//	Door door = new Door(1300, 100, "mphouse_close.png", 490, 1060, 100, 50, 300, 10, 11, 32, 32, "Doorway.png");
+	Door door = new Door(1300, 100, "mphouse_close.png", 490, 780, 100, 50, 300, 10, 11, 32, 32, "Doorway.png");
 	House basicHouse = new House(400,0);
 	Enemy enemy1 = new Enemy(200, 200, 64, 64, 50, 10, 10, "shark.png", "shark_emotional_damage.gif", "shark_carry_the_flame.gif", 84, 100);
 	BattleBackground battle = new BattleBackground(0,0);
+	Item ironSword = new Item(640, 100, 36, 36, "iron sword.png");
+	Item shoes = new Item(1600, 1500, 36, 36, "Running_Shoes.png");
+	
 	Enemy currEnemy;
 	
 	
@@ -58,8 +64,10 @@ public class Frame extends JPanel implements ActionListener, MouseListener, KeyL
 	
 	
 	//frame width/height
-	int width = 2560;
-	int height = 1440;	
+//	int width = 2560;
+//	int height = 1440;	
+	int width = 1920;
+	int height = 1080;
 	
 	
 	//1 object example
@@ -104,9 +112,13 @@ public class Frame extends JPanel implements ActionListener, MouseListener, KeyL
 			
 			g.setColor(Color.RED);
 			g.drawRect((int)player.hitbox.getX(), (int)player.hitbox.getY(), (int)player.hitbox.getWidth(), (int)player.hitbox.getHeight());
-			
-			
-			
+			if(!shoes.picked) {
+				shoes.paint(g);
+				g.drawRect((int)shoes.hitbox.getX(), (int)shoes.hitbox.getY(), (int)shoes.hitbox.getWidth(), (int)shoes.hitbox.getHeight());
+				if(player.hitbox.intersects(shoes.hitbox)) {
+					g.drawString("Press E to Pick Up Shoes", (int)shoes.hitbox.getX()+15, (int)(shoes.hitbox.getY()));
+				}
+			}
 			if(player.hitbox.intersects(door.buildingHitbox)) {
 				if(player.hitbox.intersects(door.doorHitbox)) {
 					g.drawString("Press E to Enter", (int)door.doorHitbox.getX()+15, (int)(door.doorHitbox.getY()-10));
@@ -136,22 +148,39 @@ public class Frame extends JPanel implements ActionListener, MouseListener, KeyL
 					g.drawString("Press E to Enter", (int)door.doorHitbox.getX()+15, (int)(door.doorHitbox.getY()-10));
 				}
 			}
+			if(ironSword.picked == false) {
+				ironSword.paint(g);
+				if(player.hitbox.intersects(ironSword.hitbox)) {
+					g.drawString("Press E to Pick Up Sword", (int)ironSword.hitbox.getX(), (int)(ironSword.hitbox.getY()));
+				}
+				g.setColor(Color.RED);
+				g.drawRect((int)ironSword.hitbox.getX(), (int)ironSword.hitbox.getY(), (int)ironSword.hitbox.getWidth(), (int)ironSword.hitbox.getHeight());
+			}	
 		}
 		else {
 			battle.paint(g);
 			player.setX(300);
-			player.setY(500);
+			if(!playerSpecialAttack) {
+				player.setY(500);
+			}
+			else {
+				player.setY(100);
+			}
 			player.scaleWidth = size[1];
 			player.scaleHeight = size[1];
 			player.paint(g);
-			enemy1.setX(1400);
-			enemy1.setY(600);
-			enemy1.scaleWidth = size[1];
-			enemy1.scaleHeight = size[1];
-			enemy1.paint(g);
+//			enemy1.setX(1400);
+			currEnemy.setX(900);
+//			currEnemy.setY(600);
+			currEnemy.setY(500);
+
+			currEnemy.scaleWidth = size[1];
+			currEnemy.scaleHeight = size[1];
+			currEnemy.paint(g);
+			
 			g.setFont(healthFont);
 			g.drawString("HP: " + (player.hp-player.damageTaken), (int)player.hitbox.getX()+10, (int)(player.hitbox.getY()-10));
-			g.drawString("HP: " + (enemy1.hp-enemy1.damageTaken), (int)enemy1.hitbox.getX()+10, (int)(enemy1.hitbox.getY()-10));
+			g.drawString("HP: " + (currEnemy.hp-enemy1.damageTaken), (int)currEnemy.hitbox.getX()+10, (int)(currEnemy.hitbox.getY()-10));
 
 			
 			g.setFont(myFont);
@@ -160,7 +189,12 @@ public class Frame extends JPanel implements ActionListener, MouseListener, KeyL
 			
 			if(playerAttack) {
 				if(player.basicAttackTime > player.timer) {
-					player.setMovement("Basic_Attack_Animation.gif");
+					if(!ironSword.picked) {
+						player.setMovement("Basic_Attack_Animation.gif");
+					}
+					else {
+						player.setMovement("Iron_Attack_Idle.gif");
+					}
 					player.timer++;
 				}
 				else {
@@ -168,8 +202,39 @@ public class Frame extends JPanel implements ActionListener, MouseListener, KeyL
 					playerAttack = false;
 				}
 			}
-			else {
-				player.setMovement("Attack Idle.png");
+			else if(!playerAttack && !playerSpecialAttack) {
+				if(!ironSword.picked) {
+					player.setMovement("Attack Idle.png");
+				}
+				else {
+					player.setMovement("Iron_Attack_Idle.png");
+				}
+			}
+			
+			if(playerSpecialAttack) {
+				
+				if(player.specialAttackTime > player.timer) {
+					if(!ironSword.picked) {
+						player.setMovement("Special_Attack_Animation.gif");
+					}
+					else {
+						player.setMovement("Iron_Special_Attack.gif");
+					}
+					
+					player.timer++;
+				}
+				else {
+					player.timer = 0;
+					playerSpecialAttack = false;
+				}
+			}
+			else if(!playerAttack && !playerSpecialAttack) {
+				if(!ironSword.picked) {
+					player.setMovement("Attack Idle.png");
+				}
+				else {
+					player.setMovement("Iron_Attack_Idle.png");
+				}
 			}
 			
 			if(enemyAttack) {
@@ -211,17 +276,19 @@ public class Frame extends JPanel implements ActionListener, MouseListener, KeyL
 					battleMode = false;
 					player.setMiddle();
 					enemy1.damageTaken = 0;
+					player.damageTaken = 0;
 				}
 			}
 			if(player.damageTaken >= player.hp) {
 				g.setFont(battleEnd);
 				g.drawString("You Lose!", 900, 200);
 				battleEndTimer++;
-			}
-			if(battleEndTimer == 120) {
-				battleMode = false;
-				player.setMiddle();
-				player.damageTaken = 0;
+				if(battleEndTimer == 120) {
+					battleMode = false;
+					player.setMiddle();
+					player.damageTaken = 0;
+					player.damageTaken = 0;
+				}
 			}
 			
 				
@@ -332,26 +399,30 @@ public class Frame extends JPanel implements ActionListener, MouseListener, KeyL
 		if(battleMode == false) {
 			if(bg.normal) {
 				if(arg0.getKeyCode() == 87) {
-					bg.setVy(5);
-					door.setVy(5);
-					enemy1.setVy(5);
+					bg.setVy(5+player.increaseSpeed);
+					door.setVy(5+player.increaseSpeed);
+					enemy1.setVy(5+player.increaseSpeed);
+					shoes.setVy(5+player.increaseSpeed);
 				}
 		
 				if(arg0.getKeyCode() == 83) {
-					bg.setVy(-5);
-					door.setVy(-5);
-					enemy1.setVy(-5);
+					bg.setVy(-5-player.increaseSpeed);
+					door.setVy(-5-player.increaseSpeed);
+					enemy1.setVy(-5-player.increaseSpeed);
+					shoes.setVy(-5-player.increaseSpeed);
 				}
 				
 				if(arg0.getKeyCode() == 68) {
-					bg.setVx(-5);
-					door.setVx(-5);
-					enemy1.setVx(-5);
+					bg.setVx(-5-player.increaseSpeed);
+					door.setVx(-5-player.increaseSpeed);
+					enemy1.setVx(-5-player.increaseSpeed);
+					shoes.setVx(-5-player.increaseSpeed);
 				}
 				if(arg0.getKeyCode() == 65) {
-					bg.setVx(5);
-					door.setVx(5);
-					enemy1.setVx(5);
+					bg.setVx(5+player.increaseSpeed);
+					door.setVx(5+player.increaseSpeed);
+					enemy1.setVx(5+player.increaseSpeed);
+					shoes.setVx(5+player.increaseSpeed);
 				}
 			}
 			else {
@@ -387,23 +458,29 @@ public class Frame extends JPanel implements ActionListener, MouseListener, KeyL
 					bg.setVy(0);
 					door.setVy(0);
 					enemy1.setVy(0);
+					shoes.setVy(0);
 				}
 		
 				if(arg0.getKeyCode() == 83) {
 					bg.setVy(0);
 					door.setVy(0);
 					enemy1.setVy(0);
+					shoes.setVy(0);
+
 				}
 				
 				if(arg0.getKeyCode() == 68) {
 					bg.setVx(0);
 					door.setVx(0);
 					enemy1.setVx(0);
+					shoes.setVx(0);
 				}
 				if(arg0.getKeyCode() == 65) {
 					bg.setVx(0);
 					door.setVx(0);
 					enemy1.setVx(0);
+					shoes.setVx(0);
+
 				}
 			}
 			else {
@@ -431,11 +508,12 @@ public class Frame extends JPanel implements ActionListener, MouseListener, KeyL
 					basicHouse.setBackground("Bedroom.png");
 					player.scaleWidth = size[1];
 					player.scaleHeight = size[1];
-					currEnemy.changeImg("");
+					enemy1.changeImg("");
+					
 				}
 				else {
-					player.x = 925;
-					player.y = 480;
+					player.x = 740;
+					player.y = 350;
 					
 					bg.goBack();
 					door.goBack(player.x-78, player.y-380);
@@ -443,13 +521,21 @@ public class Frame extends JPanel implements ActionListener, MouseListener, KeyL
 					System.out.println("Good");
 					player.scaleWidth = size[0];
 					player.scaleHeight = size[0];
-					currEnemy.setIdle();
+					enemy1.setIdle();
 	
 				}
 			}
 			if(player.hitbox.intersects(enemy1.hitbox) && arg0.getKeyCode() == 69) {
 				battleMode = true;
 				currEnemy = enemy1;
+			}
+			if(player.hitbox.intersects(ironSword.hitbox) && bg.normal == false && arg0.getKeyCode() == 69) {
+				ironSword.picked = true;
+				player.attack += 10;
+			}
+			if(player.hitbox.intersects(shoes.hitbox) && arg0.getKeyCode() == 69) {
+				shoes.picked = true;
+				player.increaseSpeed = 15;
 			}
 		}
 		
@@ -462,10 +548,13 @@ public class Frame extends JPanel implements ActionListener, MouseListener, KeyL
 			if(arg0.getKeyChar() == 'f' || arg0.getKeyChar() == 'F') {
 				playerAttack = true;
 				enemy1.setDamaged(player.attack*(100-enemy1.defence)/100);
-				
+				player.charge++;
 			}
 			else if(player.charge >= 3 && (arg0.getKeyChar() == 'R' || arg0.getKeyChar() == 'r')) {
 				playerSpecialAttack = true;
+				player.charge = 0;
+				enemy1.setDamaged(2*player.attack*(100-enemy1.defence)/100);
+				
 			}
 			playerTurn = false;
 		}
@@ -473,6 +562,8 @@ public class Frame extends JPanel implements ActionListener, MouseListener, KeyL
 		else if(battleMode && !playerTurn && (!playerAttack || !playerSpecialAttack)) {
 			if(currEnemy.charge == 3) {
 				enemySpecialAttack = true;
+				currEnemy.charge = 0;
+				player.setDamaged(2*currEnemy.attack*(100-player.defence)/100);
 			}
 			else {
 				enemyAttack = true;

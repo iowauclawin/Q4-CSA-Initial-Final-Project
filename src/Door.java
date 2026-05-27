@@ -16,6 +16,8 @@ public class Door{
 	int vx, vy;						//movement variables
 	double scaleWidth = 18.0;		//change to scale image
 	double scaleHeight = 18.0; 		//change to scale image
+	
+	
 	boolean keyPut = false;
 	Rectangle buildingHitbox;
 	Rectangle doorHitbox;

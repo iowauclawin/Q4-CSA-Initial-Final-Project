@@ -23,9 +23,11 @@ public class Player{
 	int defence;
 	int damageTaken;
 	int basicAttackTime = 85;
-	int specialAttackTime = 22;
+	int specialAttackTime = 200;
 	int timer = 0;
 	int charge = 0;
+	boolean ironEquipped = false;
+	int increaseSpeed = 0;
 	
 	public Player() {
 		forward = getImage("/imgs/" + "character_v2.png"); //load the image for Tree
@@ -63,8 +65,10 @@ public class Player{
 		forward = getImage("/imgs/" + dir);
 	}
 	public void setMiddle() {
-		x = 925;
-		y = 480;
+//		x = 925;
+//		y = 480;
+		x=740;
+		y=350;
 	}
 	
 	public void setDamaged(int num) {
