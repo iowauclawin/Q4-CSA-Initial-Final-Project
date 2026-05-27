@@ -13,7 +13,7 @@ public class Enemy{
 	int dir = 0; 					//0-forward, 1-backward, 2-left, 3-right
 	int width, height;
 	int x, y;						//position of the object
-	int vx, vy;						//movement variables
+	static int vx, vy;						//movement variables
 	double scaleWidth = 2;		//change to scale image
 	double scaleHeight = 2; 		//change to scale image
 	Rectangle hitbox;
@@ -72,11 +72,15 @@ public class Enemy{
 	public int getVx() {
 		return vx;
 	}
+	public static void speedGone() {
+		vx = 0;
+		vy = 0;
+	}
 	
-	public void setVx(int x) {
+	public static void setVx(int x) {
 		vx = x;
 	}
-	public void setVy(int y) {
+	public static void setVy(int y) {
 		vy = y;
 	}
 	public int getX() {

@@ -14,8 +14,8 @@ public class Item{
 	int width, height;
 	int x, y;						//position of the object
 	int vx, vy;						//movement variables
-	double scaleWidth = 2;		//change to scale image
-	double scaleHeight = 2; 		//change to scale image
+	double scaleWidth = 3;		//change to scale image
+	double scaleHeight = 3; 		//change to scale image
 	Rectangle hitbox;
 	boolean movementNormal = true;
 	String original;

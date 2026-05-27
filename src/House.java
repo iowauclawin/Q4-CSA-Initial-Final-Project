@@ -13,8 +13,8 @@ public class House{
 	int width, height;
 	int x, y;						//position of the object
 	int vx, vy;						//movement variables
-	double scaleWidth = 12.0;		//change to scale image
-	double scaleHeight = 12.0; 		//change to scale image
+	double scaleWidth = 18.0;		//change to scale image
+	double scaleHeight = 18.0; 		//change to scale image
 	boolean normal;
 
 	public House() {

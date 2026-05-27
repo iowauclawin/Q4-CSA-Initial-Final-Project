@@ -65,10 +65,10 @@ public class Player{
 		forward = getImage("/imgs/" + dir);
 	}
 	public void setMiddle() {
-//		x = 925;
-//		y = 480;
-		x=740;
-		y=350;
+		x = 925;
+		y = 480;
+//		x=740;
+//		y=350;
 	}
 	
 	public void setDamaged(int num) {
