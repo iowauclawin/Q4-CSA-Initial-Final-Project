@@ -28,6 +28,8 @@ public class Player{
 	int charge = 0;
 	boolean ironEquipped = false;
 	int increaseSpeed = 0;
+	int level = 1;
+	int exp = 0;
 	
 	public Player() {
 		forward = getImage("/imgs/" + "character_v2.png"); //load the image for Tree
@@ -64,11 +66,18 @@ public class Player{
 	public void setMovement(String dir) {
 		forward = getImage("/imgs/" + dir);
 	}
+	public void levelUp() {
+		level++;
+		exp -= 50;
+		attack += 10;
+		defence += 10;
+		hp += 10;
+	}
 	public void setMiddle() {
-		x = 925;
-		y = 480;
-//		x=740;
-//		y=350;
+//		x = 925;
+//		y = 480;
+		x=740;
+		y=350;
 	}
 	
 	public void setDamaged(int num) {

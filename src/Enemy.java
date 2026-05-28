@@ -29,6 +29,7 @@ public class Enemy{
 	int timer = 0;
 	String basicAttack;
 	String specialAttack;
+	int exp;
 	
 	public Enemy() {
 		 //load the image for Tree
@@ -47,7 +48,7 @@ public class Enemy{
 		damageTaken = 0;
 	}
 	
-	public Enemy(int x, int y, int width, int height, int hp, int defence, int attack, String image, String basicAttack, String specialAttack, int basicTimer, int specialTimer) {
+	public Enemy(int x, int y, int width, int height, int hp, int defence, int attack, String image, String basicAttack, String specialAttack, int basicTimer, int specialTimer, int exp) {
 		this();
 		forward = getImage("/imgs/" + image);
 		this.x = x;
@@ -63,6 +64,7 @@ public class Enemy{
 		this.specialTimer = specialTimer;
 		this.basicAttack = basicAttack;
 		this.specialAttack = specialAttack;
+		this.exp = exp;
 		init(x,y);
 	}
 	public void setDamaged(int num) {

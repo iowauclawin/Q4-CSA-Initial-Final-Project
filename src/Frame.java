@@ -36,18 +36,19 @@ public class Frame extends JPanel implements ActionListener, MouseListener, KeyL
 	//	Music soundBang = new Music("bang.wav", false);
 	//	Music soundHaha = new Music("haha.wav", false);
 	Background bg = new Background(-13000,-10000);
-	Player player = new Player(925,480, 51, 49, 10);
-//	Player player = new Player(740,350, 51, 49, 10);
+//	Player player = new Player(925,480, 51, 49, 10);
+	Player player = new Player(740,350, 51, 49, 10);
 		
-	Door door = new Door(1300, 100, "mphouse_close.png", 490, 1060, 100, 50, 300, 10, 11, 32, 32, "Doorway.png");
-//	Door door = new Door(1300, 100, "mphouse_close.png", 490, 780, 100, 50, 300, 10, 11, 32, 32, "Doorway.png");
+//	Door door = new Door(1300, 100, "mphouse_close.png", 490, 1060, 100, 50, 300, 10, 11, 32, 32, "Doorway.png");
+	Door door = new Door(1300, 100, "mphouse_close.png", 490, 780, 100, 50, 300, 10, 11, 32, 32, "Doorway.png");
 	House basicHouse = new House(400,0);
-	Enemy enemy1 = new Enemy(200, 200, 64, 64, 100, 15, 15, "shark.png", "shark_emotional_damage.gif", "shark_carry_the_flame.gif", 84, 100);
+	Enemy enemy1 = new Enemy(3500, 4000, 64, 64, 100, 15, 15, "shark.png", "shark_emotional_damage.gif", "shark_carry_the_flame.gif", 84, 100, 40);
 	BattleBackground battle = new BattleBackground(0,0);
 	Item ironSword = new Item(700, 100, 36, 36, "iron sword.png");
 	Item shoes = new Item(1550, 1550, 36, 36, "Running_Shoes.png");
-	Enemy yaoming = new Enemy(1350, 490, 64, 64, 50, 10, 10, "yaoming.png", "yaoming_basic_attack.gif", "yaoming_special_attack.gif", 80, 120);
-	
+	Enemy yaoming = new Enemy(1350, 490, 64, 64, 50, 10, 10, "yaoming.png", "yaoming_basic_attack.gif", "yaoming_special_attack.gif", 80, 120, 20);
+	Enemy finalBoss = new Enemy(7100, 2460, 256, 96, 150, 20, 20, "tung tuff (1).png", "", "tuff_tung_megaattack.gif", 80, 70, 100);
+	Item castle = new Item(7700, 2360, 128, 128, "castle_close.png");
 	
 	Enemy currEnemy;
 	
@@ -60,16 +61,17 @@ public class Frame extends JPanel implements ActionListener, MouseListener, KeyL
 	boolean playerSpecialAttack = false;
 	boolean enemyAttack = false;
 	boolean enemySpecialAttack = false;
+	boolean tutorialOver = false;
 	
 	int[] size = {2,4};
 	int battleEndTimer = 0;
 	
 	
 	//frame width/height
-	int width = 2560;
-	int height = 1440;	
-//	int width = 1920;
-//	int height = 1080;
+//	int width = 2560;
+//	int height = 1440;	
+	int width = 1920;
+	int height = 1080;
 	
 	
 	//1 object example
@@ -94,7 +96,10 @@ public class Frame extends JPanel implements ActionListener, MouseListener, KeyL
 			
 			basicHouse.paint(g);
 			door.paint(g);
-			yaoming.paint(g);
+			castle.paint(g);
+			finalBoss.paint(g);
+			
+			
 			if(bg.getVx() > 0 || player.getVx() < 0) {
 				player.setMovement("character_moving_left.gif");
 			}
@@ -109,8 +114,13 @@ public class Frame extends JPanel implements ActionListener, MouseListener, KeyL
 			g.drawRect((int)door.buildingHitbox.getX(),(int) door.buildingHitbox.getY(), (int)door.buildingHitbox.getWidth(), (int)door.buildingHitbox.getHeight());
 			
 			g.drawRect((int)enemy1.hitbox.getX(), (int)enemy1.hitbox.getY(), (int)enemy1.hitbox.getWidth(), (int)enemy1.hitbox.getHeight());
-			g.drawRect((int)yaoming.hitbox.getX(), (int)yaoming.hitbox.getY(), (int)yaoming.hitbox.getWidth(), (int)yaoming.hitbox.getHeight());
+			g.drawRect((int)finalBoss.hitbox.getX(), (int)finalBoss.hitbox.getY(), (int)finalBoss.hitbox.getWidth(), (int)finalBoss.hitbox.getHeight());
+
 			
+			if(!tutorialOver) {
+				yaoming.paint(g);
+				g.drawRect((int)yaoming.hitbox.getX(), (int)yaoming.hitbox.getY(), (int)yaoming.hitbox.getWidth(), (int)yaoming.hitbox.getHeight());
+			}
 			g.setColor(Color.GREEN);
 			g.drawRect((int)door.doorHitbox.getX(),(int) door.doorHitbox.getY(), (int)door.doorHitbox.getWidth(), (int)door.doorHitbox.getHeight());
 			
@@ -136,7 +146,7 @@ public class Frame extends JPanel implements ActionListener, MouseListener, KeyL
 					Enemy.speedGone();
 				}
 			}
-			if(player.hitbox.intersects(yaoming.hitbox)) {
+			if(player.hitbox.intersects(yaoming.hitbox) && !tutorialOver) {
 				bg.setVy(0);
 				door.setVy(0);
 				bg.setVx(0);
@@ -146,15 +156,20 @@ public class Frame extends JPanel implements ActionListener, MouseListener, KeyL
 				player.setVy(0);
 				g.drawString("I'll teach you how to fight", (int)door.doorHitbox.getX()+15, (int)(door.doorHitbox.getY()-10));
 				battleEndTimer++;
+				System.out.println(battleEndTimer);
 				if(battleEndTimer == 120) {
-					battleMode = true;
 					currEnemy = yaoming;
+					battleMode = true;
 					battleEndTimer = 0;
+					
 				}
 			}
 			
 			if(player.hitbox.intersects(enemy1.hitbox)) {
 				g.drawString("Press E to Fight", (int)enemy1.hitbox.getX()+15, (int)(enemy1.hitbox.getY()-10));
+			}
+			if(player.hitbox.intersects(finalBoss.hitbox)) {
+				g.drawString("Press E to Fight", (int)finalBoss.hitbox.getX()+15, (int)(finalBoss.hitbox.getY()-10));
 			}
 			
 		}
@@ -189,19 +204,19 @@ public class Frame extends JPanel implements ActionListener, MouseListener, KeyL
 		}
 		else {
 			battle.paint(g);
-			player.setX(300);
+			player.setX(200);
 			if(!playerSpecialAttack) {
-				player.setY(500);
+				player.setY(300);
 			}
 			else {
-				player.setY(100);
+				player.setY(-100);
 			}
 			player.scaleWidth = size[1];
 			player.scaleHeight = size[1];
 			player.paint(g);
-			currEnemy.setX(1200);
-//			currEnemy.setY(600);
-			currEnemy.setY(630);
+			currEnemy.setX(1000);
+//			currEnemy.setY(630);
+			currEnemy.setY(400);
 
 			currEnemy.scaleWidth = size[1];
 			currEnemy.scaleHeight = size[1];
@@ -209,12 +224,12 @@ public class Frame extends JPanel implements ActionListener, MouseListener, KeyL
 			
 			g.setFont(healthFont);
 			g.drawString("HP: " + (player.hp-player.damageTaken), (int)player.hitbox.getX()+10, (int)(player.hitbox.getY()-10));
-			g.drawString("HP: " + (currEnemy.hp-enemy1.damageTaken), (int)currEnemy.hitbox.getX()+10, (int)(currEnemy.hitbox.getY()-10));
+			g.drawString("HP: " + (currEnemy.hp-currEnemy.damageTaken), (int)currEnemy.hitbox.getX()+10, (int)(currEnemy.hitbox.getY()-10));
 
 			
 			g.setFont(myFont);
 			
-			g.drawString("Press F to normal attack and R to special attack", 500, 1050);
+			g.drawString("Press F to normal attack and R to special attack", 370, 800);
 			
 			if(playerAttack) {
 				if(player.basicAttackTime > player.timer) {
@@ -293,28 +308,45 @@ public class Frame extends JPanel implements ActionListener, MouseListener, KeyL
 			else if(!enemyAttack && !enemySpecialAttack) {
 				currEnemy.setIdle();
 			}
-			
+			if(currEnemy == yaoming) {
+//				g.drawString("After attacking three times, you can do a special attack", 500, 300);
+				g.drawString("After attacking three times, you can do a special attack", 300, 250);
+
+			}
 			
 		
 			
-			if(enemy1.damageTaken >= enemy1.hp) {
+			if(currEnemy.damageTaken >= currEnemy.hp) {
 				g.setFont(battleEnd);
-				g.drawString("You Win!", 900, 200);
+				//g.drawString("You Win!", 900, 200);
+				g.drawString("You Win!", 600, 350);
 				battleEndTimer++;
+				if(currEnemy == yaoming) {
+					tutorialOver = true;
+				}
 				if(battleEndTimer == 120) {
 					battleMode = false;
 					player.setMiddle();
 					enemy1.damageTaken = 0;
 					player.damageTaken = 0;
+					player.exp += currEnemy.exp;
+					battleEndTimer = 0;
+					if(player.exp >= 50) {
+						player.levelUp();
+						System.out.println("Level UP!");
+					}
 				}
 			}
 			if(player.damageTaken >= player.hp) {
 				g.setFont(battleEnd);
-				g.drawString("You Lose!", 900, 200);
+//				g.drawString("You Lose!", 900, 200);
+				g.drawString("You Lose!", 600, 350);
 				battleEndTimer++;
+				player.damageTaken = 0;
 				if(battleEndTimer == 120) {
 					battleMode = false;
 					player.setMiddle();
+					battleEndTimer = 0;
 					player.damageTaken = 0;
 					player.damageTaken = 0;
 				}
@@ -432,6 +464,7 @@ public class Frame extends JPanel implements ActionListener, MouseListener, KeyL
 					door.setVy(5+player.increaseSpeed);
 					Enemy.setVy(5+player.increaseSpeed);
 					shoes.setVy(5+player.increaseSpeed);
+					castle.setVy(5+player.increaseSpeed);
 				}
 		
 				if(arg0.getKeyCode() == 83) {
@@ -439,6 +472,7 @@ public class Frame extends JPanel implements ActionListener, MouseListener, KeyL
 					door.setVy(-5-player.increaseSpeed);
 					Enemy.setVy(-5-player.increaseSpeed);
 					shoes.setVy(-5-player.increaseSpeed);
+					castle.setVy(-5-player.increaseSpeed);
 				}
 				
 				if(arg0.getKeyCode() == 68) {
@@ -446,12 +480,14 @@ public class Frame extends JPanel implements ActionListener, MouseListener, KeyL
 					door.setVx(-5-player.increaseSpeed);
 					Enemy.setVx(-5-player.increaseSpeed);
 					shoes.setVx(-5-player.increaseSpeed);
+					castle.setVx(-5-player.increaseSpeed);
 				}
 				if(arg0.getKeyCode() == 65) {
 					bg.setVx(5+player.increaseSpeed);
 					door.setVx(5+player.increaseSpeed);
 					Enemy.setVx(5+player.increaseSpeed);
 					shoes.setVx(5+player.increaseSpeed);
+					castle.setVx(5+player.increaseSpeed);
 				}
 			}
 			else {
@@ -486,29 +522,34 @@ public class Frame extends JPanel implements ActionListener, MouseListener, KeyL
 				if(arg0.getKeyCode() == 87) {
 					bg.setVy(0);
 					door.setVy(0);
-					enemy1.setVy(0);
+					Enemy.setVy(0);
 					shoes.setVy(0);
+					castle.setVy(0);
 				}
 		
 				if(arg0.getKeyCode() == 83) {
 					bg.setVy(0);
 					door.setVy(0);
-					enemy1.setVy(0);
+					Enemy.setVy(0);
 					shoes.setVy(0);
+					castle.setVy(0);
 
 				}
 				
 				if(arg0.getKeyCode() == 68) {
 					bg.setVx(0);
 					door.setVx(0);
-					enemy1.setVx(0);
+					Enemy.setVx(0);
 					shoes.setVx(0);
+					castle.setVx(0);
+
 				}
 				if(arg0.getKeyCode() == 65) {
 					bg.setVx(0);
 					door.setVx(0);
-					enemy1.setVx(0);
+					Enemy.setVx(0);
 					shoes.setVx(0);
+					castle.setVx(0);
 
 				}
 			}
@@ -558,6 +599,10 @@ public class Frame extends JPanel implements ActionListener, MouseListener, KeyL
 				battleMode = true;
 				currEnemy = enemy1;
 			}
+			if(player.hitbox.intersects(finalBoss.hitbox) && arg0.getKeyCode() == 69) {
+				battleMode = true;
+				currEnemy = finalBoss;
+			}
 			if(player.hitbox.intersects(ironSword.hitbox) && bg.normal == false && arg0.getKeyCode() == 69) {
 				ironSword.picked = true;
 				player.attack += 10;
@@ -576,13 +621,13 @@ public class Frame extends JPanel implements ActionListener, MouseListener, KeyL
 		if(playerTurn && battleMode) {
 			if(arg0.getKeyChar() == 'f' || arg0.getKeyChar() == 'F') {
 				playerAttack = true;
-				enemy1.setDamaged(player.attack*(100-enemy1.defence)/100);
+				currEnemy.setDamaged(player.attack*(100-enemy1.defence)/100);
 				player.charge++;
 			}
 			else if(player.charge >= 3 && (arg0.getKeyChar() == 'R' || arg0.getKeyChar() == 'r')) {
 				playerSpecialAttack = true;
 				player.charge = 0;
-				enemy1.setDamaged(2*player.attack*(100-enemy1.defence)/100);
+				currEnemy.setDamaged(2*player.attack*(100-enemy1.defence)/100);
 				
 			}
 			playerTurn = false;
